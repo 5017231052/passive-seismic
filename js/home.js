@@ -6,7 +6,7 @@ function drawCC(){const[x,w,h]=fit('cc'),c=synth(V.R,V.I),a=synth(V.A,V.a),b=syn
   const nm=v=>v.reduce((m,q)=>Math.max(m,Math.abs(q)),0)||1,ma=nm(a),mb=nm(b),mc=nm(c),mid=h*.66;
   x.fillStyle=K.bg;x.globalAlpha=.55;for(const s of[-1,1])x.fillRect(X(s>0?t1:-t2),h*.38,X(t2)-X(t1),h*.52);x.globalAlpha=1;
   line(x,[...a].map((v,i)=>[X(LAG(i)),h*.09-v/ma*h*.07]),K.sunink,1);line(x,[...b].map((v,i)=>[X(LAG(i)),h*.27-v/mb*h*.07]),K.sunink,1);
-  const lab=(s,y)=>{const m=x.measureText(s).width;x.fillStyle=K.sun;x.fillRect(0,y-13,m+8,18);txt(x,s,2,y,K.sunink)};lab(L('A records','Rekaman A'),h*.09+4);lab(L('B records','Rekaman B'),h*.27+4);
+  const lab=(s,y)=>{const m=x.measureText(s).width;x.fillStyle=K.sun;x.fillRect(0,y-4-h*.08,m+10,h*.16);txt(x,s,0,y,K.sunink)};lab(L('A records','Rekaman A'),h*.09+4);lab(L('B records','Rekaman B'),h*.27+4);
   line(x,[...c].map((v,i)=>[X(LAG(i)),mid-v/mc*h*.23]),K.sunink,2.4);
   line(x,[[X(0),h*.4],[X(0),h*.9]],K.sunink,1);
   txt(x,'B→A',X(-(t1+t2)/2),h*.45,K.sunink,'center');txt(x,'A→B',X((t1+t2)/2),h*.45,K.sunink,'center');

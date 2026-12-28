@@ -11,7 +11,8 @@ const sl=(id,e,i,a,b,s,v)=>`<label for="${id}">${T(e,i)}<output id="${id}o"></ou
 const sg=(id,o,on)=>`<div class="seg" id="${id}">${o.map(([v,e,i])=>`<button data-v="${v}" aria-pressed="${v===on}">${T(e,i??e)}</button>`).join('')}</div>`;
 const rd=o=>`<div class="read">${o.map(([id,e,i,c])=>`<div${c?` style="color:var(--${c})"`:''}><b id="${id}"></b>${T(e,i??e)}</div>`).join('')}</div>`;
 const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-label="${e}" style="${h}"></canvas>`;
-const sec=(id,h,text,lab,tint)=>`<section class="band${tint?' tint':''}" id="${id}"><div class="in"><h2>${T(...h)}</h2><div class="lab"><div>${text}</div><div>${lab}</div></div></div></section>`;
+// the task line (.try) goes on top of the plate, next to the instrument it is about
+const sec=(id,h,text,lab)=>{let t='';text=text.replace(/<p class="try">.*?<\/p>/s,m=>(t=m,''));return`<section class="band" id="${id}"><div class="in"><div class="lab"><div><h2>${T(...h)}</h2>${text}</div><div class="plate">${t}${lab}</div></div></div></section>`};
 const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${T(e,i)}</p>`,EQ=h=>`<div class="eq">${h}</div>`;
 
 const PAGES={home:[],ant:[],anat:[]},START={},begun={};let cur='home';
@@ -48,7 +49,9 @@ function grid(id,m,col,s,o={}){const[x,w]=fit(id),q=w/GN,S=w/(GN*GD);if(m)for(le
 // animated canvases run only while visible
 const seen={},anims=[];const io=new IntersectionObserver(es=>es.forEach(e=>seen[e.target.id]=e.isIntersecting));
 const anim=(id,f)=>{io.observe($(id));anims.push([id,f])};let clock=2.2,last=0,frame=0;
-requestAnimationFrame(function tick(t){const d=Math.min(.05,(t-last)/1000);last=t;clock+=d;frame++;for(const[id,f]of anims)if(seen[id])f(d);requestAnimationFrame(tick)});
+// slider track fill, also when a lab moves the slider itself
+const fillRanges=()=>{for(const r of document.querySelectorAll('#p-'+cur+' input[type=range]'))if(r.seen!==r.value){r.seen=r.value;r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min))}};
+requestAnimationFrame(function tick(t){if(frame%4===0)fillRanges();const d=Math.min(.05,(t-last)/1000);last=t;clock+=d;frame++;for(const[id,f]of anims)if(seen[id])f(d);requestAnimationFrame(tick)});
 // long work in slices so that the page keeps responding
 const slices=(step,done)=>{const go=()=>{const t=performance.now();let more=true;while(more&&performance.now()-t<14)more=step();more?setTimeout(go,0):done?.()};setTimeout(go,0)};
 
@@ -63,9 +66,9 @@ let lastY=0;addEventListener('scroll',()=>{if(pageOf(location.hash.slice(1))===c
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;shut();clicked=true;if(a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 addEventListener('hashchange',()=>route());
 function rail(){const r=document.querySelector(`#p-${cur} .rail`);if(!r)return;let on;for(const a of r.querySelectorAll('a')){const s=$(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<innerHeight*.4)on=a}
-  if(r.on!==on){r.on?.classList.remove('on');r.on=on;if(on){on.classList.add('on');const b=r.firstElementChild;b.scrollLeft=on.offsetLeft-b.clientWidth/2+on.clientWidth/2}}}
+  if(r.on!==on){r.on?.classList.remove('on');r.on=on;if(!on)r.firstElementChild.scrollLeft=0;if(on){on.classList.add('on');const b=r.firstElementChild;b.scrollLeft=on.offsetLeft-b.clientWidth/2+on.clientWidth/2}}}
 /* ---------- menu ---------- */
-const items=[...document.querySelectorAll('.menu>li')],wide=matchMedia('(min-width:941px)');
+const items=[...document.querySelectorAll('.menu>li')],wide=matchMedia('(min-width:981px)');
 const open=(li,v)=>{for(const o of items)if(o!==li&&wide.matches)o.classList.remove('open');li?.classList.toggle('open',v);items.forEach(o=>o.firstElementChild.matches('button')&&o.firstElementChild.setAttribute('aria-expanded',o.classList.contains('open')))};
 const shut=()=>{items.forEach(o=>o.classList.remove('open'));open();document.body.classList.remove('nav-on');$('burger').setAttribute('aria-expanded',false)};
 let tm;for(const li of items){const b=li.firstElementChild;if(b.matches('button')){let byHover=0;b.onclick=()=>{if(wide.matches&&Date.now()-byHover<350)return;open(li,!li.classList.contains('open'))};
@@ -85,7 +88,7 @@ function paintLab(host,mode){const p=mode==='ray'?'pa':'pq',ray=mode==='ray',col
   $(host).innerHTML=`<div class="trio"><figure><canvas id="${p}1" class="draw" role="img" aria-label="Map to paint on"></canvas><figcaption>${T('Paint here','Lukis di sini')}</figcaption></figure><figure><canvas id="${p}2" role="img" aria-label="Stations and coverage"></canvas><figcaption>${ray?T('Paths, one per pair','Lintasan, satu per pasangan'):T('Coverage of all kernels','Cakupan semua kernel')}</figcaption></figure><figure><canvas id="${p}3" role="img" aria-label="Recovered map"></canvas><figcaption>${T('Recovered','Hasil inversi')}</figcaption></figure></div>`+
   sg(p+'b',ray?[['1','Paint slow','Lukis lambat'],['-1','Paint fast','Lukis cepat'],['0','Erase','Hapus']]:[['1','Paint absorbing rock','Lukis batuan penyerap'],['-1','Paint clear rock','Lukis batuan beratenuasi rendah'],['0','Erase','Hapus']],'1')+
   `<div class="ctl">${sl(p+'n','Stations','Jumlah stasiun',5,30,1,18)}${sl(p+'r','Brush radius','Ukuran kuas',1,7,.5,3.5)}${sl(p+'x','Measurement error','Galat pengukuran',0,4,.25,1)}${sl(p+'s','Checkerboard size','Ukuran checkerboard',4,14,2,8)}</div><div class="seg"><button class="go" id="${p}k">${T('Draw the checkerboard','Gambar checkerboard')}</button><button class="go" id="${p}c">${T('Clear the map','Kosongkan peta')}</button></div>
-  <div class="two" style="align-items:center"><div><canvas id="${p}l" class="grab" style="height:230px" role="img" aria-label="L-curve: misfit against roughness. Drag to choose the smoothing."></canvas></div><div>${P('The L-curve. Drag the dot to choose ε.','L-curve. Geser titik untuk memilih ε.','note')}${rd([[p+'e','smoothing ε','bobot ε','hot'],[p+'m','match with your painting (1 is perfect)','kecocokan dengan lukisan (1 berarti sempurna)',ray?'ant':'anat'],[p+'q','pairs used','pasangan digunakan']])}</div></div>`;
+  <div class="two mid"><div><canvas id="${p}l" class="grab" style="height:230px" role="img" aria-label="L-curve: misfit against roughness. Drag to choose the smoothing."></canvas></div><div>${P('The L-curve. Drag the dot to choose ε.','L-curve. Geser titik untuk memilih ε.','note')}${rd([[p+'e','smoothing ε','bobot ε','hot'],[p+'m','match with your painting (1 is perfect)','kecocokan dengan lukisan (1 berarti sempurna)',ray?'ant':'anat'],[p+'q','pairs used','pasangan digunakan']])}</div></div>`;
   const N=GN*GN;let t=truth('field'),b=1,ie=3,Q,qn,LC;const need=()=>{const n=val(p+'n');if(qn!==n){Q=pairs(mode,STA.slice(0,n));qn=n;LC=null}};
   const one=()=>{need();const n=qn,s=STA.slice(0,n),e=EPS[ie],r=tomoRun(mode,Q,t,e,val(p+'x'));grid(p+'1',t,col,[]);
     if(ray)grid(p+'2',null,null,s,{P:Q.P});else{const c=new Float64Array(N);let m=0;Q.G.forEach(g=>g.forEach((v,i)=>{c[i]+=v}));c.forEach(v=>m=Math.max(m,v));grid(p+'2',c.map(v=>v/(m||1)*2-1),cQ,s)}
