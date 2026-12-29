@@ -84,19 +84,23 @@ function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrol
   cur=p;root.dataset.page=p;theme();begin(p);redraw();rail();const el=h&&h!==p&&h!=='home'&&$(h);
   if(el&&(clicked||first||p===was||keep[p]===undefined))el.scrollIntoView();else if(p!==was||clicked)scrollTo(0,clicked||first?0:keep[p]||0);
   if(!first&&p!==was)$('p-'+p).focus({preventScroll:true});clicked=false}
-let lastY=0;addEventListener('scroll',()=>{if(pageOf(location.hash.slice(1))===cur)lastY=scrollY;rail()},{passive:true});
+let lastY=0;addEventListener('scroll',()=>{if(pageOf(location.hash.slice(1))===cur)lastY=scrollY;rail();bar()},{passive:true});
+// phone: the top bar leaves while the page moves down and returns as soon as it moves up
+let barY=0;function bar(){const y=scrollY,d=y-barY;if(y>160&&Math.abs(d)<8)return;barY=y;root.classList.toggle('down',y>160&&d>0&&!document.body.classList.contains('nav-on')&&!langs.open)}
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;shut();clicked=true;if(a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 addEventListener('hashchange',()=>route());
+// a mouse wheel also moves the section rail sideways
+document.addEventListener('wheel',e=>{const r=e.target.closest?.('.rail .in');if(!r||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const x=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!==x)e.preventDefault()},{passive:false});
 function rail(){const r=document.querySelector(`#p-${cur} .rail`);if(!r)return;let on;for(const a of r.querySelectorAll('a')){const s=$(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<innerHeight*.4)on=a}
   if(r.on!==on){r.on?.classList.remove('on');r.on=on;if(!on)r.firstElementChild.scrollLeft=0;if(on){on.classList.add('on');const b=r.firstElementChild;b.scrollLeft=on.offsetLeft-b.clientWidth/2+on.clientWidth/2}}}
 /* ---------- menu ---------- */
-const items=[...document.querySelectorAll('.menu>li')],wide=matchMedia('(min-width:981px)');
+const items=[...document.querySelectorAll('.menu>li')],wide=matchMedia('(min-width:960px)');
 const open=(li,v)=>{for(const o of items)if(o!==li&&wide.matches)o.classList.remove('open');li?.classList.toggle('open',v);items.forEach(o=>o.firstElementChild.matches('button')&&o.firstElementChild.setAttribute('aria-expanded',o.classList.contains('open')))};
 const shut=()=>{items.forEach(o=>o.classList.remove('open'));open();document.body.classList.remove('nav-on');$('burger').setAttribute('aria-expanded',false)};
 let tm;for(const li of items){const b=li.firstElementChild;if(b.matches('button')){let byHover=0;b.onclick=()=>{if(wide.matches&&Date.now()-byHover<350)return;open(li,!li.classList.contains('open'))};
   li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches){clearTimeout(tm);if(!li.classList.contains('open')){byHover=Date.now();open(li,true)}}})}else li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches)open()});
   li.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&wide.matches){clearTimeout(tm);tm=setTimeout(()=>open(),220)}})}
-$('burger').onclick=()=>{const v=document.body.classList.toggle('nav-on');$('burger').setAttribute('aria-expanded',v)};
+$('burger').onclick=()=>{const v=document.body.classList.toggle('nav-on');if(v)root.classList.remove('down');$('burger').setAttribute('aria-expanded',v)};
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});addEventListener('pointerdown',e=>{if(!e.target.closest('.top'))shut()});
 /* ---------- language, theme, size ---------- */
 // the other languages open at the same section
