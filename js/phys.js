@@ -3,6 +3,8 @@ const TAU=2*Math.PI;
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gauss(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(TAU*r())}
 const cPh=f=>.5+1.2*(1-Math.exp(-1/(6*f)));                       // phase velocity, km/s
+// Rayleigh motion in a uniform Poisson solid at z wavelengths depth: [horizontal, vertical], vertical = 1 at the surface
+const rayl=z=>{const a=Math.exp(-.8475*TAU*z),b=Math.exp(-.3933*TAU*z);return[(a-.5773*b)/.6204,(1.4679*b-.8475*a)/.6204]};
 const kOf=f=>TAU*f/cPh(f);
 const uGr=f=>TAU*2e-4/(kOf(f+1e-4)-kOf(f-1e-4));                   // group velocity dω/dk
 // Conjugate gradient on (GᵀG + ε²LᵀL + μ²I) m = Gᵀd, G dense rows, n×n grid
