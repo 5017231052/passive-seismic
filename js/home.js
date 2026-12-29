@@ -4,7 +4,7 @@
 const go=(id,e,i,on)=>`<button class="go${on?' on':''}" id="${id}"${on===undefined?'':` aria-pressed="${!!on}"`}>${T(e,i)}</button>`;
 $('lessons').innerHTML=sec('wave',['2. What a wave is made of','2. Bagian-bagian gelombang'],
 P('Watch the two dots. The ground only goes up and down in place, while the pattern moves to the right. Four words describe it.','Amati kedua titik. Tanah hanya bergerak naik turun di tempatnya, sedangkan polanya merambat ke kanan. Ada empat istilah untuk menggambarkannya.')+
-`<ol class="st one"><li><b>${T('Amplitude','Amplitudo')}</b>${T('How far the ground moves from rest.','Jarak gerakan tanah dari posisi diam.')}</li><li><b>${T('Period, T','Periode, T')}</b>${T('Seconds for one full up and down. Its inverse is the frequency, f = 1/T, in hertz (Hz).','Waktu untuk satu gerakan naik turun penuh, dalam detik. Kebalikannya adalah frekuensi, f = 1/T, dalam hertz (Hz).')}</li><li><b>${T('Speed, v','Kecepatan, v')}</b>${T('How fast the pattern travels. The rock decides this.','Laju perambatan pola. Nilainya ditentukan oleh batuan.')}</li><li><b>${T('Wavelength, λ','Panjang gelombang, λ')}</b>${T('Distance covered in one period:','Jarak yang ditempuh dalam satu periode:')} λ = v T.</li></ol>`+
+`<ol class="st one"><li><b>${TM('Amplitude','Amplitudo')}</b>${TM('How far the ground moves from rest.','Jarak gerakan tanah dari posisi diam.')}</li><li><b>${TM('Period, T','Periode, T')}</b>${TM('Seconds for one full up and down. Its inverse is the frequency, f = 1/T, in hertz (Hz).','Waktu untuk satu gerakan naik turun penuh, dalam detik. Kebalikannya adalah frekuensi, f = 1/T, dalam hertz (Hz).')}</li><li><b>${TM('Speed, v','Kecepatan, v')}</b>${TM('How fast the pattern travels. The rock decides this.','Laju perambatan pola. Nilainya ditentukan oleh batuan.')}</li><li><b>${TM('Wavelength, λ','Panjang gelombang, λ')}</b>${TM('Distance covered in one period:','Jarak yang ditempuh dalam satu periode:')} ${TX('\\lambda=v\\,T')}</li></ol>`+
 P('Slide the period up. The wave gets longer, and the record below changes from that moment on.','Perbesar periodenya. Gelombang menjadi lebih panjang, dan rekaman di bawahnya berubah sejak saat itu.','try')+deeper('b-wave'),
 cv('hwav','height:250px','A wave travelling through the ground with two dots one wavelength apart')+cv('hrec','height:150px','Up and down motion of the first dot against time')+
 `<div class="ctl">${sl('hw-T','Period T','Periode T',1,8,.1,4)}${sl('hw-v','Speed v','Kecepatan v',1,4,.1,3)}${sl('hw-a','Amplitude','Amplitudo',.2,1,.05,.7)}</div>`+
@@ -199,7 +199,7 @@ function drawWave(t){const[x,w,h]=fit('wav'),nx=32,ny=8,nz=9,u=w/(nx+ny*.5+3),k=
   for(let j=0;j<=ny;j++)line(x,rg(nx).map(i=>P(i,j,0)),K.ink,1);for(let z=0;z<=nz;z++)line(x,rg(nx).map(i=>P(i,0,z)),K.ink,z?1:2);
   for(const z of[0,6]){line(x,Array.from({length:41},(_,n)=>P(8,0,z,n*TAU/96)),K.anat,2);x.beginPath();x.arc(...P(8,0,z),4,0,TAU);x.fillStyle=K.anat;x.fill()}
   txt(x,L('Direction of travel →','Arah rambat →'),X0,18,K.ink)}
-seg('wv',v=>{const a={...wW};wt=v;wtext();tween('wt',700,p=>{for(const k in wW)wW[k]=a[k]+((k===v)-a[k])*p;if(still)drawWave(clock)})});const wtext=()=>{$('wt').innerHTML=LH(...WT[wt])};
+seg('wv',v=>{const a={...wW};wt=v;wtext();tween('wt',700,p=>{for(const k in wW)wW[k]=a[k]+((k===v)-a[k])*p;if(still)drawWave(clock)})});const wtext=()=>{$('wt').innerHTML=M(LH(...WT[wt]))};
 /* ---------- start ---------- */
 restart(still?MAX:40);$('h-go').classList.toggle('on',run);
 if(still){gt=GT;sH=[];src('eq')()}
