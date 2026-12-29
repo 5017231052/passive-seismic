@@ -1,0 +1,425 @@
+/* The frame around every page: header, menu, language list, section rail and footer. */
+
+/* header and bank-style menu */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--nav);
+  color: var(--navink);
+  transition: background 0.4s;
+}
+
+.top .bar {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad);
+  height: var(--top);
+}
+
+.brand {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 18px;
+  text-decoration: none;
+  margin-inline-end: auto;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  width: 34px;
+  height: 26px;
+  flex: none;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu > li > :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--top);
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.menu > li > button::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.menu > li.open > button::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.menu > li.open > button,
+.menu > li > :is(button, a):hover {
+  box-shadow: inset 0 -4px var(--mark);
+}
+
+.drop {
+  display: none;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 18px 30px #0003;
+}
+
+.open > .drop {
+  display: block;
+}
+
+.drop .in {
+  display: grid;
+  gap: 12px 40px;
+  padding-block: 32px 36px;
+}
+
+.drop a,
+.drop .soon {
+  display: block;
+  padding: 8px 0;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.drop a b,
+.drop .soon b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+
+.drop a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.drop h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--soft);
+  font-stretch: 100%;
+  padding: 6px 0;
+}
+
+.drop .tile {
+  color: #fff;
+  padding: 22px 24px 24px;
+  border-radius: 6px;
+  font-size: 15.5px;
+}
+
+.drop .tile b {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.cm > div > .tile {
+  display: block;
+}
+
+.labs h3 {
+  column-span: all;
+}
+
+.labs a {
+  break-inside: avoid;
+  padding: 6px 0;
+}
+
+.labs b {
+  font-size: 16px !important;
+}
+
+.cm .labs {
+  padding: 14px 24px 0;
+}
+
+.deep {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tile svg {
+  height: 80px;
+  margin-bottom: 18px;
+}
+
+.lang {
+  flex: none;
+  position: relative;
+  margin-inline-start: 12px;
+}
+
+.lang summary,
+.burger {
+  min-width: 44px;
+  height: var(--top);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lang summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.lang summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.lang[open] summary {
+  box-shadow: inset 0 -4px var(--mark);
+}
+
+.lang > div {
+  position: absolute;
+  inset-inline-end: 0;
+  top: var(--top);
+  background: var(--bg);
+  color: var(--ink);
+  min-width: 210px;
+  padding: 10px 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 18px 30px #0003;
+}
+
+.lang a {
+  display: block;
+  padding: 9px 20px;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.lang a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lang a[aria-current] {
+  font-weight: 750;
+  box-shadow: inset 4px 0 var(--hot);
+}
+
+.burger {
+  display: none;
+  opacity: 1;
+}
+
+.burger i,
+.burger i::before,
+.burger i::after {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: currentColor;
+  margin: auto;
+  position: relative;
+  content: '';
+}
+
+.burger i::before {
+  position: absolute;
+  top: -8px;
+}
+
+.burger i::after {
+  position: absolute;
+  top: 8px;
+}
+
+@media (min-width: 960px) {
+  .drop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--top);
+    padding-inline: var(--pad);
+  }
+
+  .c4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .c3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :is(.cm, .cb) {
+    grid-template-columns: repeat(2, minmax(0, 3fr)) minmax(0, 2fr);
+    gap: 12px 24px !important;
+  }
+
+  .labs {
+    columns: 2;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 959px) {
+  .burger {
+    display: block;
+  }
+
+  .lang {
+    margin-inline: 0 4px;
+  }
+
+  .burger {
+    margin-inline-end: -10px;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: var(--top);
+    left: 0;
+    right: 0;
+    background: var(--nav);
+    max-height: calc(100vh - var(--top));
+    max-height: calc(100dvh - var(--top));
+    overflow-y: auto;
+    padding-bottom: 20px;
+  }
+
+  .nav-on .menu {
+    display: block;
+  }
+
+  .menu > li > :is(button, a) {
+    width: 100%;
+    height: 56px;
+    padding: 0 var(--g);
+    font-size: 19px;
+    justify-content: space-between;
+  }
+
+  .drop {
+    padding: 0 var(--g);
+    box-shadow: none;
+  }
+
+  .drop .in {
+    padding-block: 20px 24px;
+  }
+
+  .drop .tile svg {
+    height: 60px;
+  }
+}
+
+/* section rail on the method pages */
+.rail {
+  position: sticky;
+  top: var(--bar, var(--top));
+  z-index: 4;
+  background: var(--key);
+  color: var(--keyink);
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.rail .in {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  padding: 0 var(--pad);
+  scrollbar-width: none;
+}
+
+.rail a {
+  flex: none;
+  line-height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.rail a:hover {
+  opacity: 1;
+}
+
+.rail a.on {
+  opacity: 1;
+  box-shadow: inset 0 -4px var(--mark);
+}
+
+[data-page='home'] .rail a.on {
+  box-shadow: inset 0 -4px currentColor;
+}
+
+/* footer */
+footer {
+  background: var(--nav);
+  color: var(--navink);
+  font-size: 16px;
+}
+
+footer.band {
+  padding-block: clamp(48px, 5vw, 72px);
+}
+
+footer .in {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 32px var(--gap);
+}
+
+footer a {
+  display: block;
+  padding: 5px 0;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footer b {
+  display: block;
+  margin-bottom: 8px;
+}

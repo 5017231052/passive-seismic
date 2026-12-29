@@ -1,0 +1,33 @@
+/* Arabic: the page mirrors, the instruments and equations keep their axes. */
+
+[dir='rtl'] body {
+  font-family: 'Noto Sans Arabic', Archivo, Arial, sans-serif;
+  line-height: 1.75;
+}
+
+[dir='rtl'] :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.3 !important;
+}
+
+[dir='rtl'] :is(canvas, svg, input[type='range'], .read b, output, .pb, .bars i, .mt i) {
+  direction: ltr;
+}
+
+[dir='rtl'] .read b {
+  text-align: right;
+}
+
+[dir='rtl'] .bars i span {
+  left: auto;
+  right: 100%;
+  margin: 0 8px;
+}
+
+[dir='rtl'] .drop {
+  text-align: right;
+}
+
+[dir='rtl'] #flow text {
+  unicode-bidi: plaintext;
+}

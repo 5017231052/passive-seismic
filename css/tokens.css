@@ -1,0 +1,112 @@
+/* Colours and sizes. Three posters, one family: sulphur yellow for the noise field (home), blue for
+   velocity (ANT), magenta for attenuation (ANAT). light-dark(light mode, dark mode). */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #11110d);
+  --ink: light-dark(#15140c, #f3f0e2);
+  --soft: light-dark(#5a584c, #b5b19d);
+  --line: light-dark(#dcd9cb, #38372c);
+  --sun: light-dark(#f6d51f, #2b2708);
+  --sunink: light-dark(#15140c, #f6d51f);
+  --isle: light-dark(#15140c, #f6d51f);
+  --isleline: light-dark(#f6d51f, #2b2708);
+  --ant: light-dark(#1539c4, #8ea6ff);
+  --anat: light-dark(#b90f63, #ff7cb8);
+  --antbg: light-dark(#1539c4, #0d2178);
+  --fieldbg: light-dark(#0b5a45, #07352a);
+  --anatbg: light-dark(#b90f63, #6d0a3c);
+  --basicsbg: light-dark(#b23c0a, #5c1f06);
+  --mathbg: light-dark(#5a2ca0, #2d1259);
+  --pan: light-dark(#f5f3ea, #1c1b15);
+  --nav: light-dark(#15140c, #000);
+  --navink: #fff;
+  --mark: #f6d51f;
+  --hot: var(--anat);
+  --key: var(--sun);
+  --keyink: var(--sunink);
+  /* one frame for menu, rail, sections and footer */
+  --w: clamp(1120px, 68vw, 1280px);
+  --g: clamp(20px, 5vw, 64px);
+  --pad: max(var(--g), calc((100% - var(--w)) / 2));
+  --gap: clamp(28px, 4.6vw, 64px);
+  --sp: clamp(52px, 6vw, 88px);
+  --top: 64px;
+}
+
+:root[data-page='ant'] {
+  --bg: light-dark(#fff, #0b0e1c);
+  --ink: light-dark(#0c1330, #e9edff);
+  --soft: light-dark(#4b5270, #a9b1d6);
+  --line: light-dark(#cdd5f3, #2a3157);
+  --pan: light-dark(#eff2fd, #151b38);
+  --nav: light-dark(#0a1c6e, #060a22);
+  --hot: light-dark(#d3330f, #ff9a6b);
+  --key: var(--antbg);
+  --keyink: #fff;
+}
+
+:root[data-page='anat'] {
+  --bg: light-dark(#fff, #170a11);
+  --ink: light-dark(#2a0718, #ffeaf4);
+  --soft: light-dark(#6d4558, #d3a5bb);
+  --line: light-dark(#eecbdc, #4a2436);
+  --pan: light-dark(#fdf1f7, #2a1220);
+  --nav: light-dark(#560530, #1f0312);
+  --hot: light-dark(#1539c4, #9db2ff);
+  --key: var(--anatbg);
+  --keyink: #fff;
+}
+
+:root[data-page='basics'] {
+  --bg: light-dark(#fff, #160d08);
+  --ink: light-dark(#2a1207, #ffeee4);
+  --soft: light-dark(#6d4f40, #d6b19d);
+  --line: light-dark(#efd6c8, #4a2c1d);
+  --pan: light-dark(#fdf3ed, #2a1810);
+  --nav: light-dark(#5a1d04, #1d0b04);
+  --hot: light-dark(#b23c0a, #ff9a63);
+  --key: var(--basicsbg);
+  --keyink: #fff;
+}
+
+:root[data-page='math'] {
+  --bg: light-dark(#fff, #0f0a18);
+  --ink: light-dark(#1d0f35, #f0e9ff);
+  --soft: light-dark(#5d4f78, #bcaed8);
+  --line: light-dark(#ddd2ef, #3a2c57);
+  --pan: light-dark(#f7f3fd, #1b132b);
+  --nav: light-dark(#2c1257, #0d0618);
+  --hot: light-dark(#c8401a, #ff9a78);
+  --key: var(--mathbg);
+  --keyink: #fff;
+}
+
+:root[data-page='field'] {
+  --bg: light-dark(#fff, #08130f);
+  --ink: light-dark(#08241c, #e4f4ed);
+  --soft: light-dark(#48655b, #a3c0b5);
+  --line: light-dark(#cfe2da, #23443a);
+  --pan: light-dark(#eef6f2, #10241d);
+  --nav: light-dark(#06382b, #04110d);
+  --key: var(--fieldbg);
+  --keyink: #fff;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* one colour per symbol on The Math page */
+:root {
+  --w1: light-dark(#1f5fd0, #8ab0ff);
+  --w2: light-dark(#c8401a, #ff9a78);
+  --w3: light-dark(#1c7d46, #6fd39b);
+  --w4: light-dark(#b3267f, #ff8fd0);
+  --w5: light-dark(#8a5d00, #f0c04a);
+  --w6: light-dark(#0b7685, #62d4e2);
+}

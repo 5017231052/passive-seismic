@@ -1,0 +1,142 @@
+/* Home page: method tiles, globe and wave types. */
+
+.in > #q-s {
+  margin-top: 32px;
+}
+
+@media (min-width: 600px) {
+  #q-s {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #q-s button {
+    padding: 14px 18px;
+  }
+}
+
+@media (min-width: 1000px) {
+  #q-s {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.doors {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.doors > * {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #fff;
+  transition:
+    filter 0.25s,
+    box-shadow 0.25s;
+}
+
+.doors b {
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.doors p {
+  font-size: 16px;
+  margin: 10px 0 20px;
+}
+
+.doors em {
+  margin-top: auto;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.doors a:hover em {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.doors .off {
+  background: var(--pan);
+  color: var(--ink);
+}
+
+.doors svg {
+  height: 92px;
+  margin-bottom: 24px;
+}
+
+.doors .hit {
+  box-shadow: 0 0 0 6px var(--mark);
+}
+
+.doors .dim {
+  filter: saturate(0.35) opacity(0.5);
+}
+
+@media (min-width: 600px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 4fr)) minmax(0, 3.4fr);
+    gap: 20px;
+  }
+
+  .doors a {
+    grid-row: span 2;
+    padding: 36px;
+  }
+
+  .doors a svg {
+    height: 150px;
+    margin-bottom: 40px;
+  }
+
+  .doors a b {
+    font-size: 52px;
+  }
+
+  .doors a p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .doors .off {
+    padding: 24px 28px;
+  }
+
+  .doors .off svg {
+    height: 60px;
+    margin-bottom: 14px;
+  }
+
+  .doors .off b {
+    font-size: 28px;
+  }
+
+  .doors .off p {
+    font-size: 15.5px;
+    line-height: 1.45;
+    margin: 6px 0 12px;
+  }
+}
+
+/* home: figures */
+#earth text {
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+#wav {
+  aspect-ratio: 16/9;
+}
