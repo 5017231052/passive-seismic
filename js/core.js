@@ -1,13 +1,13 @@
 // Shared tools: theme colours, canvas helpers, dragging, page router and menu.
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // markup builders for the pages
-const sl=(id,e,i,a,b,s,v)=>`<label for="${id}">${T(e,i)}<output id="${id}o"></output><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
-const sg=(id,o,on)=>`<div class="seg" id="${id}">${o.map(([v,e,i])=>`<button data-v="${v}" aria-pressed="${v===on}">${T(e,i??e)}</button>`).join('')}</div>`;
-const rd=o=>`<div class="read">${o.map(([id,e,i,c])=>`<div${c?` style="color:var(--${c})"`:''}><b id="${id}"></b>${T(e,i??e)}</div>`).join('')}</div>`;
+const sl=(id,e,i,a,b,s,v)=>`<label for="${id}">${M(T(e,i))}<output id="${id}o"></output><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
+const sg=(id,o,on)=>`<div class="seg" id="${id}">${o.map(([v,e,i])=>`<button data-v="${v}" aria-pressed="${v===on}">${TM(e,i??e)}</button>`).join('')}</div>`;
+const rd=o=>`<div class="read">${o.map(([id,e,i,c])=>`<div${c?` style="color:var(--${c})"`:''}><b id="${id}"></b>${M(T(e,i??e))}</div>`).join('')}</div>`;
 const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-label="${tr(e)}" style="${h}"></canvas>`;
 // the task line (.try) goes on top of the plate, next to the instrument it is about
 const sec=(id,h,text,lab)=>{let t='';text=text.replace(/<p class="try">.*?<\/p>/s,m=>(t=m,''));return`<section class="band" id="${id}"><div class="in"><div class="lab"><div><h2>${T(...h)}</h2>${text}</div><div class="plate">${t}${lab}</div></div></div></section>`};
-const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${T(e,i)}</p>`,EQ=h=>`<div class="eq">${h}</div>`;
+const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${M(T(e,i))}</p>`;
 
 const PAGES={home:[],basics:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
 const onDraw=(p,...f)=>PAGES[p].push(...f),redraw=()=>{theme();if(begun[cur])PAGES[cur].forEach(f=>f())};
