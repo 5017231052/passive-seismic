@@ -19,7 +19,8 @@ const mix=(a,b,t)=>{a=rgb(a);b=rgb(b);t=Math.max(0,Math.min(1,t));return`rgb(${a
 function fit(id){const c=$(id),r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
   const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.font='600 14px Archivo,Helvetica,Arial,sans-serif';x.lineJoin='round';x.globalAlpha=1;return[x,w,h]}
 const line=(x,p,c,w=1.5)=>{x.beginPath();let up=true;for(const[a,b]of p){if(!isFinite(b)){up=true;continue}up?x.moveTo(a,b):x.lineTo(a,b);up=false}x.strokeStyle=c;x.lineWidth=w;x.stroke()};
-const txt=(x,s,a,b,c,al='left')=>{x.fillStyle=c;x.textAlign=al;x.fillText(s,a,b)};
+// a label too long for its picture is squeezed until it fits
+const txt=(x,s,a,b,c,al='left',mx=1e4)=>{const m=x.getTransform(),p=a+m.e/m.a,W=x.canvas.width/m.a;x.fillStyle=c;x.textAlign=al;x.direction=/^[\u0600-\u06ff][^→]*$/.test(s)?'rtl':'ltr';x.fillText(bidi(s),a,b,m.b?mx:Math.min(mx,Math.max(40,al==='left'?W-p-2:al==='right'?p-2:2*Math.min(p,W-p)-4)))};
 const vtxt=(x,s,a,b,c)=>{x.save();x.translate(a,b);x.rotate(-Math.PI/2);txt(x,s,0,0,c,'center');x.restore()};
 const dot=(x,a,b,r,c,o)=>{x.beginPath();x.arc(a,b,r,0,TAU);x.fillStyle=c;x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
 const tri=(x,a,b,r,c,o)=>{x.beginPath();x.moveTo(a-r,b-r*.8);x.lineTo(a+r,b-r*.8);x.lineTo(a,b+r);x.closePath();x.fillStyle=c;x.fill();if(o){x.strokeStyle=o;x.lineWidth=1.5;x.stroke()}};
