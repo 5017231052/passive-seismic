@@ -1,22 +1,15 @@
-// Shared tools: language, theme colours, canvas helpers, dragging, page router and menu.
-const $=i=>document.getElementById(i),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let lang='en';try{lang=localStorage.getItem('lang')||(navigator.language.startsWith('id')?'id':'en')}catch{}
-const L=(e,i)=>lang==='id'?i:e,num=(v,d=0)=>v.toLocaleString(lang==='id'?'id-ID':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
-// English terms kept in italics inside Indonesian text
-const EN=/\b(noise floor|temporal flattening|lapse time|misfit|slider|ambient noise(?: (?:attenuation )?tomography)?|noise|di-stack|stacking|stack|spectral whitening|whitening|temporal normalization|one-bit|running absolute mean|running mean|clay cap|checkerboard|damped least squares|lapse-time dependence|lapse-time|smoothing|damping|geometrical spreading|spreading|scattering|empirical green(?:'|&#39;)s function|frequency-time analysis|broadband|browser|squirt flow|fast marching|neighbourhood algorithm|transdimensional|causal|acausal|envelope|noise floor|mean free path|spectral width|sliding window|lag|picking|ridge|coda window|ring|trade-off)\b/gi;
-const ital=h=>h.replace(EN,'<i>$1</i>'),LH=(e,i)=>lang==='id'?ital(i):e;
-const T=(e,i)=>`<span lang="en">${e}</span><span lang="id">${ital(i)}</span>`;
-document.querySelectorAll('main span[lang=id]').forEach(e=>{if(!e.querySelector('i'))e.innerHTML=ital(e.innerHTML)});
+// Shared tools: theme colours, canvas helpers, dragging, page router and menu.
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // markup builders for the pages
 const sl=(id,e,i,a,b,s,v)=>`<label for="${id}">${T(e,i)}<output id="${id}o"></output><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
 const sg=(id,o,on)=>`<div class="seg" id="${id}">${o.map(([v,e,i])=>`<button data-v="${v}" aria-pressed="${v===on}">${T(e,i??e)}</button>`).join('')}</div>`;
 const rd=o=>`<div class="read">${o.map(([id,e,i,c])=>`<div${c?` style="color:var(--${c})"`:''}><b id="${id}"></b>${T(e,i??e)}</div>`).join('')}</div>`;
-const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-label="${e}" style="${h}"></canvas>`;
+const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-label="${tr(e)}" style="${h}"></canvas>`;
 // the task line (.try) goes on top of the plate, next to the instrument it is about
 const sec=(id,h,text,lab)=>{let t='';text=text.replace(/<p class="try">.*?<\/p>/s,m=>(t=m,''));return`<section class="band" id="${id}"><div class="in"><div class="lab"><div><h2>${T(...h)}</h2>${text}</div><div class="plate">${t}${lab}</div></div></div></section>`};
 const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${T(e,i)}</p>`,EQ=h=>`<div class="eq">${h}</div>`;
 
-const PAGES={home:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
+const PAGES={home:[],basics:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
 const onDraw=(p,...f)=>PAGES[p].push(...f),redraw=()=>{theme();if(begun[cur])PAGES[cur].forEach(f=>f())};
 // theme colours resolved for canvas
 const probe=document.body.appendChild(document.createElement('i'));probe.hidden=true;let K={};
@@ -84,9 +77,9 @@ requestAnimationFrame(function tick(t){if(frame%4===0)fillRanges();if(frame%20==
 const slices=(step,done)=>{const go=()=>{const t=performance.now();let more=true;while(more&&performance.now()-t<14)more=step();more?setTimeout(go,0):done?.()};setTimeout(go,0)};
 
 /* ---------- pages ---------- */
-const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(field|read|cases|limits|sources|contact)$/.test(h)?'field':'home',keep={};let clicked=false;
+const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(b-|basics|terms$)/.test(h)?'basics':/^(field|read$|cases$|limits$|contact$)/.test(h)?'field':'home',keep={};let clicked=false;
 function begin(p){if(!begun[p]){begun[p]=1;START[p]?.()}}
-function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',ant:'antbg',anat:'anatbg',field:'fieldbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
+function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',basics:'basicsbg',ant:'antbg',anat:'anatbg',field:'fieldbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
   cur=p;root.dataset.page=p;theme();begin(p);redraw();rail();const el=h&&h!==p&&h!=='home'&&$(h);
   if(el&&(clicked||first||p===was||keep[p]===undefined))el.scrollIntoView();else if(p!==was||clicked)scrollTo(0,clicked||first?0:keep[p]||0);
   if(!first&&p!==was)$('p-'+p).focus({preventScroll:true});clicked=false}
@@ -105,18 +98,18 @@ let tm;for(const li of items){const b=li.firstElementChild;if(b.matches('button'
 $('burger').onclick=()=>{const v=document.body.classList.toggle('nav-on');$('burger').setAttribute('aria-expanded',v)};
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});addEventListener('pointerdown',e=>{if(!e.target.closest('.top'))shut()});
 /* ---------- language, theme, size ---------- */
-function setLang(l){lang=l;root.lang=l;root.dataset.l=l;for(const b of['en','id'])$('l-'+b).setAttribute('aria-pressed',b===l);try{localStorage.setItem('lang',l)}catch{}redraw()}
-$('l-en').onclick=()=>setLang('en');$('l-id').onclick=()=>setLang('id');
+// the other languages open at the same section
+const langs=document.querySelector('.lang');langs.addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.hash=location.hash});addEventListener('pointerdown',e=>{if(!langs.contains(e.target))langs.open=false});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(redraw,120)});
 const mo=new MutationObserver(()=>redraw());mo.observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>redraw());
 document.fonts?.ready.then(()=>redraw());
 
 /* ---------- paint-and-recover lab, shared by the ANT and ANAT pages ---------- */
 function paintLab(host,mode){const p=mode==='ray'?'pa':'pq',ray=mode==='ray',col=ray?cV:cQ,EPS=Array.from({length:9},(_,i)=>10**(-1.5+i*.35));
-  $(host).innerHTML=`<div class="trio"><figure><canvas id="${p}1" class="draw" role="img" aria-label="Map to paint on"></canvas><figcaption>${T('Paint here','Lukis di sini')}</figcaption></figure><figure><canvas id="${p}2" role="img" aria-label="Stations and coverage"></canvas><figcaption>${ray?T('Paths, one per pair','Lintasan, satu per pasangan'):T('Coverage of all kernels','Cakupan semua kernel')}</figcaption></figure><figure><canvas id="${p}3" role="img" aria-label="Recovered map"></canvas><figcaption>${T('Recovered','Hasil inversi')}</figcaption></figure></div>`+
+  $(host).innerHTML=`<div class="trio"><figure><canvas id="${p}1" class="draw" role="img" aria-label="${tr('Map to paint on')}"></canvas><figcaption>${T('Paint here','Lukis di sini')}</figcaption></figure><figure><canvas id="${p}2" role="img" aria-label="${tr('Stations and coverage')}"></canvas><figcaption>${ray?T('Paths, one per pair','Lintasan, satu per pasangan'):T('Coverage of all kernels','Cakupan semua kernel')}</figcaption></figure><figure><canvas id="${p}3" role="img" aria-label="${tr('Recovered map')}"></canvas><figcaption>${T('Recovered','Hasil inversi')}</figcaption></figure></div>`+
   sg(p+'b',ray?[['1','Paint slow','Lukis lambat'],['-1','Paint fast','Lukis cepat'],['0','Erase','Hapus']]:[['1','Paint absorbing rock','Lukis batuan penyerap'],['-1','Paint clear rock','Lukis batuan beratenuasi rendah'],['0','Erase','Hapus']],'1')+
   `<div class="ctl">${sl(p+'n','Stations','Jumlah stasiun',5,30,1,18)}${sl(p+'r','Brush radius','Ukuran kuas',1,7,.5,3.5)}${sl(p+'x','Measurement error','Galat pengukuran',0,4,.25,1)}${sl(p+'s','Checkerboard size','Ukuran checkerboard',4,14,2,8)}</div><div class="seg"><button class="go" id="${p}k">${T('Draw the checkerboard','Gambar checkerboard')}</button><button class="go" id="${p}c">${T('Clear the map','Kosongkan peta')}</button></div>
-  <div class="two mid"><div><canvas id="${p}l" class="grab" style="height:230px" role="img" aria-label="L-curve: misfit against roughness. Drag to choose the smoothing."></canvas></div><div>${P('The L-curve. Drag the dot to choose ε.','L-curve. Geser titik untuk memilih ε.','note')}${rd([[p+'e','smoothing ε','bobot ε','hot'],[p+'m','match with your painting (1 is perfect)','kecocokan dengan lukisan (1 berarti sempurna)',ray?'ant':'anat'],[p+'q','pairs used','pasangan digunakan']])}</div></div>`;
+  <div class="two mid"><div><canvas id="${p}l" class="grab" style="height:230px" role="img" aria-label="${tr('L-curve: misfit against roughness. Drag to choose the smoothing.')}"></canvas></div><div>${P('The L-curve. Drag the dot to choose ε.','L-curve. Geser titik untuk memilih ε.','note')}${rd([[p+'e','smoothing ε','bobot ε','hot'],[p+'m','match with your painting (1 is perfect)','kecocokan dengan lukisan (1 berarti sempurna)',ray?'ant':'anat'],[p+'q','pairs used','pasangan digunakan']])}</div></div>`;
   const N=GN*GN;let t=truth('field'),b=1,ie=3,Q,qn,LC;const need=()=>{const n=val(p+'n');if(qn!==n){Q=pairs(mode,STA.slice(0,n));qn=n;LC=null}};
   const one=()=>{need();const n=qn,s=STA.slice(0,n),e=EPS[ie],r=tomoRun(mode,Q,t,e,val(p+'x'));grid(p+'1',t,col,[]);
     if(ray)grid(p+'2',null,null,s,{P:Q.P});else{const c=new Float64Array(N);let m=0;Q.G.forEach(g=>g.forEach((v,i)=>{c[i]+=v}));c.forEach(v=>m=Math.max(m,v));grid(p+'2',c.map(v=>v/(m||1)*2-1),cQ,s)}
