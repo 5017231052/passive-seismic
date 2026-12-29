@@ -1,0 +1,63 @@
+/* ANT and ANAT pages: workflow chart, bars and the problem finder. */
+
+.chart {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(16px, 3vw, 40px);
+  margin-top: 36px;
+}
+
+.chart svg {
+  min-width: 640px;
+  max-width: 860px;
+  margin: auto;
+}
+
+.ask {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+#u-p h3 {
+  font-size: 18px;
+}
+
+.bars {
+  margin-top: 14px;
+}
+
+h3 + .bars {
+  margin-top: 16px;
+}
+
+.lab p + h3,
+.eq + h3 {
+  margin-top: 32px;
+}
+
+.bars div {
+  display: grid;
+  grid-template-columns: minmax(0, 7em) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 7px 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.bars i {
+  display: block;
+  height: 18px;
+  background: var(--key);
+  border-radius: 2px;
+  position: relative;
+}
+
+.bars i span {
+  position: absolute;
+  left: 100%;
+  margin-left: 8px;
+  font-style: normal;
+  white-space: nowrap;
+  line-height: 18px;
+}

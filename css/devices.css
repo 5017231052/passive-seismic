@@ -1,0 +1,269 @@
+/* Two designs: phone up to 959 px, laptop from 960 px. "Desktop site" in Chrome gives a phone 980 px,
+   for Safari see the script in the head of the page. */
+
+/* phones: plates run edge to edge so that the instruments stay large */
+@media (max-width: 699px) {
+  .plate {
+    margin-inline: calc(var(--g) * -1);
+    padding-inline: var(--g);
+    border-radius: 0;
+  }
+
+  #ant-paint .trio,
+  #anat-paint .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #ant-paint .trio figure:nth-child(2),
+  #anat-paint .trio figure:nth-child(2) {
+    order: 3;
+  }
+
+  .eq {
+    font-size: 17px;
+  }
+
+  figcaption {
+    font-size: 14px;
+  }
+
+  #earth text {
+    font-size: 23px !important;
+  }
+
+  #sec text {
+    font-size: 25px !important;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+}
+
+/* long German, Dutch and Icelandic words on small phones */
+@media (max-width: 480px) {
+  h1,
+  h2,
+  h3,
+  .read span,
+  .seg button {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .read > div {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .eq {
+    font-size: 16px;
+  }
+}
+
+/* sliders stay on the screen while the picture they move is in view */
+.plate > :is(.ctl, .dock),
+.card > .ctl,
+:is(#ant-paint, #anat-paint) > .ctl {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--pan);
+  padding-block: 10px;
+  margin-block: -10px;
+  box-shadow: 0 -12px 12px -4px var(--pan);
+}
+
+.card {
+  display: contents !important;
+}
+
+.card > .note {
+  min-height: 60px;
+}
+
+@media (pointer: coarse) {
+  .all a,
+  footer a {
+    padding-block: 9px;
+  }
+
+  input[type='range'] {
+    --f: calc(13px + (100% - 26px) * var(--v, 0.5));
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -11px;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 959px) {
+  .top {
+    transition:
+      transform 0.28s,
+      background 0.4s;
+  }
+
+  .rail {
+    transition: top 0.28s;
+  }
+
+  .down:root {
+    --bar: 0px;
+  }
+
+  .down .top {
+    transform: translateY(-100%);
+  }
+
+  :is(.plate, #ant-paint, #anat-paint) > .ctl:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+  }
+
+  .plate > .ctl:has(> :nth-child(3):last-child) > :last-child {
+    grid-column: 1/-1;
+  }
+
+  :is(.plate, #ant-paint, #anat-paint) > .ctl label {
+    font-size: 14px;
+    align-content: end;
+  }
+
+  .plate canvas[style*=';height'],
+  .plate canvas[style^='height'] {
+    max-height: max(200px, 46svh);
+  }
+
+  .plate canvas[style*='height']:has(~ canvas[style*='height']),
+  .plate canvas[style*='height'] ~ canvas[style*='height'],
+  .plate .two canvas[style*='height'] {
+    max-height: max(150px, 34svh);
+  }
+
+  .plate > canvas[style*='ratio:1']:not([style*='16']),
+  .plate .two canvas[style*='ratio:1']:not([style*='16']) {
+    max-width: max(200px, 42svh);
+    margin-inline: auto;
+  }
+
+  .wire canvas {
+    height: clamp(210px, 42svh, 300px);
+  }
+
+  .syms {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--g) * -1) !important;
+    padding-inline: var(--g);
+  }
+
+  .syms button {
+    flex: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .menu > li > :is(button, a) {
+    padding-inline: clamp(9px, 1.15vw, 16px);
+  }
+
+  .wire canvas {
+    height: clamp(230px, calc(100svh - 440px), 360px);
+  }
+
+  .wire .big {
+    min-height: 100px;
+    padding-bottom: 26px;
+  }
+
+  .gp .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .gp .dock:has(.ctl:empty) {
+    grid-template-columns: auto;
+    justify-content: end;
+  }
+
+  .gp .nums {
+    min-height: 56px;
+    padding-top: 12px;
+  }
+
+  .gp .nxg {
+    text-align: center;
+  }
+
+  .say {
+    margin-top: 12px !important;
+    padding-bottom: 18px;
+  }
+
+  .gro button {
+    min-height: 44px;
+    padding-block: 3px;
+  }
+
+  .gro {
+    gap: 3px;
+    margin-top: 0;
+  }
+
+  .card {
+    min-height: 7em;
+  }
+
+  .plate > .sq {
+    max-width: max(320px, calc(100svh - 250px));
+    margin-inline: auto;
+  }
+}
+
+/* a phone held sideways: every slider in one row, the section rail scrolls away */
+@media (max-width: 959px) and (orientation: landscape) and (max-height: 500px) {
+  .rail {
+    position: static;
+  }
+
+  :is(.plate, #ant-paint, #anat-paint) > .ctl:has(> :nth-child(2)) {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+
+  .plate > .ctl:has(> :nth-child(3):last-child) > :last-child {
+    grid-column: auto;
+  }
+
+  .wire canvas {
+    height: 210px;
+  }
+
+  .trio {
+    max-width: 620px;
+  }
+
+  .gp .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 350px) {
+  :is(.plate, #ant-paint, #anat-paint)
+    > .ctl:has(> :nth-child(2))
+    label:not(:last-child:nth-child(odd)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

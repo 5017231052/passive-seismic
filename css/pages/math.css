@@ -1,0 +1,434 @@
+/* The Math: wires from the equation to the scene, the stages, the wall of equations. */
+
+.wire {
+  position: relative;
+  isolation: isolate;
+}
+
+.wire .big {
+  position: relative;
+  z-index: 2;
+}
+
+.wires {
+  z-index: 1;
+}
+
+.wire canvas {
+  height: 330px;
+  touch-action: pan-y;
+}
+
+.big {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 112px;
+  font-size: clamp(17px, 4.1cqi, 26px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 34px;
+}
+
+.big .katex-display {
+  margin: 0;
+}
+
+.big [data-v] {
+  transition: background 0.2s;
+  border-radius: 4px;
+}
+
+:not(.gp) > .wire .big [data-v] {
+  cursor: pointer;
+}
+
+.big [data-v].on {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.wires path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.5;
+}
+
+.wires circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.wires .on path {
+  stroke-width: 4;
+  opacity: 1;
+  stroke-dasharray: 10 6;
+  animation: flow 0.7s linear infinite;
+}
+
+.wires .on circle {
+  r: 10px;
+  stroke-width: 4;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  padding: 7px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.syms button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  border-inline-start: 4px solid var(--c);
+}
+
+.syms .katex {
+  color: var(--c);
+}
+
+.syms button[aria-pressed='true'] {
+  background: var(--c);
+  color: var(--bg);
+}
+
+.syms button[aria-pressed='true'] .katex {
+  color: inherit;
+}
+
+.card {
+  min-height: 8.4em;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card .ctl {
+  color: var(--c);
+}
+
+.nums {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 76px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  align-items: center;
+}
+
+.nums[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+
+.try.done::after {
+  content: ' ✓';
+  color: var(--w3);
+  font-size: 1.25em;
+}
+
+.lab h3 {
+  margin-top: 32px;
+}
+
+.der {
+  margin: 14px 0 18px;
+}
+
+.der li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.der .eq {
+  margin: 12px 0 4px;
+}
+
+.nx span[dir] {
+  opacity: 0.7;
+  margin-inline-start: 6px;
+}
+
+.apart {
+  margin: -8px 0 20px !important;
+  font-size: 15.5px;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+.wall a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-height: 148px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: #ffffff1c;
+  text-decoration: none;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+.wall a:hover {
+  background: #ffffff33;
+}
+
+.wall a > span {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.wall em {
+  font-style: normal;
+  font-weight: 650;
+  font-size: 15px;
+}
+
+.wall .ok {
+  background: var(--mark);
+  color: #15140c;
+}
+
+#m-n {
+  margin-top: 18px;
+  font-weight: 650;
+}
+
+.all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 32px var(--gap);
+  margin-top: 32px;
+}
+
+.all h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.all a {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.all a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.all i {
+  flex: none;
+  min-width: 4.6em;
+  font-style: normal;
+}
+
+@media (max-width: 699px) {
+  .wire canvas {
+    height: 300px;
+  }
+
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wall a > span {
+    font-size: 12px;
+  }
+
+  .wall a {
+    min-height: 120px;
+    padding: 12px;
+  }
+}
+
+.gro {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.gro button {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  text-align: start;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.gro b {
+  font-size: 15px;
+  opacity: 0.6;
+}
+
+.gro b + span {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px;
+  direction: ltr;
+  transition: opacity 0.6s;
+}
+
+.gro button:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.gro [aria-current='step'] {
+  background: var(--pan);
+}
+
+.gro [aria-current='step'] b {
+  opacity: 1;
+  color: var(--w1);
+}
+
+.gro .off b + span {
+  opacity: 0;
+}
+
+.gro .off {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.gro .new,
+.gp .big .new {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mark) 55%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 55%, transparent);
+}
+
+.gp .big .new {
+  animation: arrive 1.3s;
+}
+
+@keyframes arrive {
+  0% {
+    opacity: 0;
+    box-shadow: 0 0 0 26px transparent;
+  }
+
+  45% {
+    opacity: 1;
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--mark) 45%, transparent);
+  }
+}
+
+.say {
+  margin: 0 !important;
+}
+
+.gp {
+  scroll-margin-top: calc(var(--top) + 64px);
+}
+
+.gp {
+  gap: 14px;
+}
+
+.dock {
+  display: grid;
+  gap: 10px;
+}
+
+.gp .nxg {
+  background: var(--ink);
+  color: var(--pan);
+}
+
+.nxg span[dir] {
+  opacity: 0.7;
+  margin-inline-start: 6px;
+}
+
+.fin {
+  margin-top: clamp(48px, 5vw, 80px);
+}
+
+.fin h3:first-child {
+  margin-top: 0;
+  font-size: clamp(23px, 2.1vw, 28px);
+}
+
+.gp [data-v='1'] {
+  color: var(--w1);
+}
+
+.gp [data-v='2'] {
+  color: var(--w2);
+}
+
+.gp [data-v='3'] {
+  color: var(--w3);
+}
+
+.gp [data-v='4'] {
+  color: var(--w4);
+}
+
+.gp [data-v='5'] {
+  color: var(--w5);
+}
+
+.gp [data-v='6'] {
+  color: var(--w6);
+}

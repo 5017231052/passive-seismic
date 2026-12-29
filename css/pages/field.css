@@ -1,0 +1,150 @@
+/* Field studies: the geothermal section, the table of studies and the contact address. */
+
+#sec {
+  border-radius: 4px;
+}
+
+#sec text {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+#sec .z {
+  cursor: pointer;
+  transition:
+    fill 0.6s,
+    stroke-width 0.3s;
+  stroke: var(--ink);
+  stroke-width: 0;
+}
+
+#sec .z.on {
+  stroke-width: 4;
+}
+
+.mt {
+  margin-top: 20px;
+}
+
+.mt div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-weight: 650;
+}
+
+.mt i {
+  display: block;
+  height: 18px;
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+#cs {
+  margin-top: 36px;
+}
+
+#cs .h,
+#cs summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) minmax(0, 1fr);
+  gap: 8px 32px;
+  align-items: center;
+}
+
+#cs details {
+  border-top: 1px solid var(--line);
+}
+
+#cs details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+#cs summary {
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.3;
+  font-size: 15px;
+}
+
+#cs summary::-webkit-details-marker {
+  display: none;
+}
+
+#cs summary b {
+  display: block;
+  font-size: 18px;
+}
+
+#cs summary:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#cs .n {
+  font-size: 22px;
+  font-weight: 750;
+  text-align: end;
+}
+
+#cs .h {
+  font-size: 14.5px;
+  color: var(--soft);
+  padding-bottom: 12px;
+}
+
+#cs .h span:last-child {
+  text-align: end;
+}
+
+#cs details p {
+  margin: 0 0 22px;
+  max-width: 76ch;
+}
+
+#cs .pb {
+  height: 20px;
+  position: relative;
+  background: linear-gradient(var(--line), var(--line)) 0 50%/100% 1px no-repeat;
+}
+
+#cs .pb i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+
+#cs .t {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tg {
+  color: var(--anat);
+}
+
+.ta {
+  color: var(--ant);
+}
+
+@media (max-width: 700px) {
+  #cs .h,
+  #cs summary {
+    grid-template-columns: minmax(0, 1fr) 4em;
+  }
+
+  #cs .pb,
+  #cs .h .t {
+    grid-column: 1/-1;
+  }
+}
+
+#contact {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 32px;
+  border-top: 2px solid var(--ink);
+}
