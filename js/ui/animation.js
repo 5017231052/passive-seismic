@@ -18,7 +18,8 @@ const animate = (id, draw) => {
   animations.push([id, draw]);
 };
 
-requestAnimationFrame(function tick(now) {
+// started by startSite(), when all files are loaded
+function tick(now) {
   if (frameCount % 4 === 0) {
     fillSliderTracks();
   }
@@ -38,7 +39,7 @@ requestAnimationFrame(function tick(now) {
     }
   }
   requestAnimationFrame(tick);
-});
+}
 
 // Long work in slices, so that the page keeps responding: step() does a little and says whether there is more
 const runInSlices = (step, done) => {
