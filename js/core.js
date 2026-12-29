@@ -9,11 +9,11 @@ const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-lab
 const sec=(id,h,text,lab)=>{let t='';text=text.replace(/<p class="try">.*?<\/p>/s,m=>(t=m,''));return`<section class="band" id="${id}"><div class="in"><div class="lab"><div><h2>${T(...h)}</h2>${text}</div><div class="plate">${t}${lab}</div></div></div></section>`};
 const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${M(T(e,i))}</p>`;
 
-const PAGES={home:[],basics:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
+const PAGES={home:[],basics:[],math:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
 const onDraw=(p,...f)=>PAGES[p].push(...f),redraw=()=>{theme();if(begun[cur])PAGES[cur].forEach(f=>f())};
 // theme colours resolved for canvas
 const probe=document.body.appendChild(document.createElement('i'));probe.hidden=true;let K={};
-const theme=()=>{for(const n of['bg','ink','soft','line','sun','sunink','isle','isleline','ant','anat','pan','hot','key']){probe.style.color=`var(--${n})`;K[n]=getComputedStyle(probe).color}};
+const theme=()=>{for(const n of['bg','ink','soft','line','sun','sunink','isle','isleline','ant','anat','pan','hot','key','w1','w2','w3','w4','w5','w6']){probe.style.color=`var(--${n})`;K[n]=getComputedStyle(probe).color}};
 const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
 const mix=(a,b,t)=>{a=rgb(a);b=rgb(b);t=Math.max(0,Math.min(1,t));return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`},dark=()=>rgb(K.bg)[0]<128;
 function fit(id){const c=$(id),r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
@@ -78,9 +78,9 @@ requestAnimationFrame(function tick(t){if(frame%4===0)fillRanges();if(frame%20==
 const slices=(step,done)=>{const go=()=>{const t=performance.now();let more=true;while(more&&performance.now()-t<14)more=step();more?setTimeout(go,0):done?.()};setTimeout(go,0)};
 
 /* ---------- pages ---------- */
-const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(b-|basics|terms$)/.test(h)?'basics':/^(field|read$|cases$|limits$|contact$)/.test(h)?'field':'home',keep={};let clicked=false;
+const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(b-|basics|terms$)/.test(h)?'basics':/^(m-|math)/.test(h)?'math':/^(field|read$|cases$|limits$|contact$)/.test(h)?'field':'home',keep={};let clicked=false;
 function begin(p){if(!begun[p]){begun[p]=1;START[p]?.()}}
-function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',basics:'basicsbg',ant:'antbg',anat:'anatbg',field:'fieldbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
+function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',basics:'basicsbg',math:'mathbg',ant:'antbg',anat:'anatbg',field:'fieldbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
   cur=p;root.dataset.page=p;theme();begin(p);redraw();rail();const el=h&&h!==p&&h!=='home'&&$(h);
   if(el&&(clicked||first||p===was||keep[p]===undefined))el.scrollIntoView();else if(p!==was||clicked)scrollTo(0,clicked||first?0:keep[p]||0);
   if(!first&&p!==was)$('p-'+p).focus({preventScroll:true});clicked=false}
