@@ -171,7 +171,7 @@ function drawS(){const[x,w,h]=fit('s1'),i=Math.min(val('s-n'),snap.length-1);if(
   set('s-no',num(SN[i]));set('s-r',num(sn.snr,1));set('s-k',per.filter(q=>q>=10).length+L(' of ',' dari ')+SP.length)}
 slide(['s-n'],()=>drawS());$('s-f').onclick=()=>{fold=!fold;$('s-f').classList.toggle('on',fold);$('s-f').setAttribute('aria-pressed',fold);const a=fq;tween('fold',800,p=>{fq=a+(fold-a)*p;drawS()})};
 const SB=[['Way Ratai',7],['California',30],['Hululais',30],['Lombok',38],['La Palma',60,'30–60'],['Agung–Batur',60],['Central Java|Jawa Tengah',150],['Merapi',300],['Lusi',300],['Ebeko',365]].sort((a,b)=>a[1]-b[1]);
-const sBars=()=>{$('s-b').innerHTML=SB.map(([n,d,t])=>{const[a,b]=n.split('|');return`<div><span>${L(a,b||a)}</span><i style="width:${d/365*58}%"><span>${d>=300?'± ':''}${t||d} ${L('days','hari')}</span></i></div>`}).join('')};
+const sBars=()=>{$('s-b').innerHTML=SB.map(([n,d,t])=>{const[a,b]=n.split('|');return`<div><span>${L(a,b||a)}</span><i style="width:${d/365*52}%"><span>${d>=300?'± ':''}${t||d} ${L('days','hari')}</span></i></div>`}).join('')};
 
 /* ---------- period and depth ---------- */
 function drawDp(){const[x,w,h]=fit('dp'),T=val('d-t'),l=40,H=h-44,W=w-l-10,zm=8,Y=z=>8+z/zm*H;
@@ -226,7 +226,7 @@ slide(['v-1','v-2','v-3','v-4'],()=>drawD());let dg=0;drag('d1',{move(x,y,w,h,fi
 /* ---------- plan ---------- */
 let nr=3;function drawN(){const z=val('n-z'),v=val('n-v'),n=val('n-n'),la=2.5*z,D=nr*la,[x,w,h]=fit('n1'),span=D*1.12,S=(w-20)/span,gy=46,zmax=(h-gy-28)/S,vex=zmax<z*1.5?(h-gy-28)/(z*1.6*S):1,Y=q=>gy+q*S*vex;
   x.fillStyle=K.bg;x.fillRect(0,gy,w,h-gy-26);const X=q=>10+(q+D*.06)*S,sg2=g=>(3*g/la)*Math.exp(1-3*g/la),zb=(h-gy-26)/(S*vex);for(let i=0;i<60;i++){const q=zb*i/60;x.fillStyle=mix(K.pan,K.ant,sg2(q)*.85);x.fillRect(X(0),Y(q),D*S,(h-gy-26)/60+.7)}
-  x.fillStyle=K.ink;x.fillRect(0,gy-2,w,3);dash(x,[[0,Y(z)],[w,Y(z)]],K.hot,3);{const q='target '+num(z,1)+' km',m=x.measureText(q).width;x.fillStyle=K.hot;x.fillRect(w-m-16,Y(z)-26,m+14,24);txt(x,q,w-9,Y(z)-9,K.bg,'right')}
+  x.fillStyle=K.ink;x.fillRect(0,gy-2,w,3);dash(x,[[0,Y(z)],[w,Y(z)]],K.hot,3);{const q=L('Target depth','Kedalaman target')+' '+num(z,1)+' km',m=x.measureText(q).width;x.fillStyle=K.hot;x.fillRect(w-m-16,Y(z)-26,m+14,24);txt(x,q,w-9,Y(z)-9,K.bg,'right')}
   const m=Math.max(2,Math.round(Math.sqrt(n)));for(let i=0;i<m;i++)tri(x,X(D*i/(m-1)),gy-12,8,K.ink);const wy=gy-34;line(x,Array.from({length:240},(_,i)=>[X(D*i/239),wy+Math.sin(i/239*nr*TAU)*9]),K.ant,2.4);
   line(x,[[X(0),h-14],[X(D),h-14]],K.ink,2);const s=num(D,D<10?1:0)+' km = '+num(nr,nr%1?1:0)+' λ',mw=x.measureText(s).width;x.fillStyle=K.pan;x.fillRect(X(D/2)-mw/2-6,h-24,mw+12,20);txt(x,s,X(D/2),h-9,K.ink,'center');if(vex>1.02){txt(x,L('depth stretched ','kedalaman diperbesar ')+num(vex,1)+'×',14,h-34,dark()?K.ink:'#fff')}
   set('n-zo',num(z,1)+' km');set('n-vo',num(v,1)+' km/s');set('n-no',n);set('n-l',num(la,1)+' km');set('n-t',num(la/v,1)+' s');set('n-d',num(D,1)+' km');set('n-p',num(n*(n-1)/2));set('n-s',num(D/Math.sqrt(2)/Math.sqrt(n),1)+' km')}
