@@ -186,10 +186,10 @@ $('q-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* ---------- wave types ---------- */
 let wt='R';const wW={P:0,S:0,R:1,L:0},WT={P:['Particles move back and forth along the direction of travel. P waves are the fastest and pass through solids and liquids.','Partikel bergerak maju mundur searah rambatan. Gelombang P paling cepat dan dapat merambat di zat padat maupun cair.'],
 S:['Particles move across the direction of travel. S waves are slower than P, exist only in solids, and are sensitive to fractures and fluid. ANT aims at their speed, Vs.','Partikel bergerak tegak lurus arah rambat. Gelombang S lebih lambat daripada P, hanya merambat di zat padat, serta peka terhadap rekahan dan fluida. Kecepatannya, Vs, adalah target ANT.'],
-R:['Particles roll in ellipses in the vertical plane, and the motion fades with depth. Rayleigh waves dominate correlations of vertical records, so ANT and ANAT are usually built on them.','Partikel bergerak elips pada bidang vertikal, dan gerakannya berkurang terhadap kedalaman. Gelombang Rayleigh mendominasi korelasi komponen vertikal, sehingga ANT dan ANAT umumnya menggunakannya.'],
+R:['Particles roll in ellipses in the vertical plane. At the surface, a grain at the top of its loop moves against the direction of travel. About a fifth of a wavelength down it only moves up and down, and below that it rolls the other way (Shearer, 2019). Rayleigh waves dominate correlations of vertical records, so ANT and ANAT are usually built on them.','Partikel bergerak elips pada bidang vertikal. Di permukaan, partikel di puncak elips bergerak berlawanan dengan arah rambat. Pada kedalaman sekitar seperlima panjang gelombang, gerakannya hanya naik turun, dan di bawahnya arah putaran berbalik (Shearer, 2019). Gelombang Rayleigh mendominasi korelasi komponen vertikal, sehingga ANT dan ANAT umumnya menggunakannya.'],
 L:['Particles slide sideways, parallel to the surface, and the motion fades with depth. Measuring Love waves needs horizontal components.','Partikel bergerak menyamping sejajar permukaan, dan gerakannya berkurang terhadap kedalaman. Gelombang Love diukur dengan komponen horizontal.']};
 function drawWave(t){const[x,w,h]=fit('wav'),nx=32,ny=8,nz=9,u=w/(nx+ny*.5+3),k=TAU/13,a=u*.75,X0=u*1.2,Y0=h*.42;
-  const P=(i,j,z)=>{const p=k*i-t*2.4,d=Math.exp(-z/3.2);const s=Math.sin(p);let ux=wW.P*s+wW.R*.75*s*d,uy=wW.L*1.5*s*d,uz=wW.S*s+wW.R*1.15*Math.cos(p)*d;
+  const P=(i,j,z,q=t)=>{const p=k*i-q*2.4,d=Math.exp(-z/3.2),[rh,rv]=rayl(z/13);const s=Math.sin(p);let ux=wW.P*s+wW.R*1.1*s*rh,uy=wW.L*1.5*s*d,uz=wW.S*s+wW.R*1.15*Math.cos(p)*rv;
     ux*=a;uz*=a;uy*=a;return[X0+i*u+j*u*.5+ux+uy*.7,Y0-j*u*.42+z*u*(h*.5/(nz*u))-uz-uy*.55]};
   const face=(pts,c)=>{x.beginPath();pts.forEach(q=>x.lineTo(...q));x.closePath();x.fillStyle=c;x.fill()},rg=n=>Array.from({length:n+1},(_,i)=>i);
   face([...rg(nx).map(i=>P(i,0,0)),...rg(nx).reverse().map(i=>P(i,ny,0))],K.sun);
@@ -197,7 +197,7 @@ function drawWave(t){const[x,w,h]=fit('wav'),nx=32,ny=8,nz=9,u=w/(nx+ny*.5+3),k=
   face([...rg(ny).map(j=>P(nx,j,0)),...rg(nz).map(z=>P(nx,ny,z)),...rg(ny).reverse().map(j=>P(nx,j,nz)),...rg(nz).reverse().map(z=>P(nx,0,z))],K.line);
   for(let i=0;i<=nx;i++){line(x,rg(ny).map(j=>P(i,j,0)),K.ink,1);line(x,rg(nz).map(z=>P(i,0,z)),K.ink,1)}
   for(let j=0;j<=ny;j++)line(x,rg(nx).map(i=>P(i,j,0)),K.ink,1);for(let z=0;z<=nz;z++)line(x,rg(nx).map(i=>P(i,0,z)),K.ink,z?1:2);
-  for(const q of[P(8,0,0),P(8,0,4)]){x.beginPath();x.arc(...q,6,0,TAU);x.fillStyle=K.anat;x.fill()}
+  for(const z of[0,6]){line(x,Array.from({length:41},(_,n)=>P(8,0,z,n*TAU/96)),K.anat,2);x.beginPath();x.arc(...P(8,0,z),4,0,TAU);x.fillStyle=K.anat;x.fill()}
   txt(x,L('Direction of travel →','Arah rambat →'),X0,18,K.ink)}
 seg('wv',v=>{const a={...wW};wt=v;wtext();tween('wt',700,p=>{for(const k in wW)wW[k]=a[k]+((k===v)-a[k])*p;if(still)drawWave(clock)})});const wtext=()=>{$('wt').innerHTML=LH(...WT[wt])};
 /* ---------- start ---------- */

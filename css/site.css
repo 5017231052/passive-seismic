@@ -11,6 +11,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(var(--top) + 48px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+/* each language is its own block, so Figma edits one language at a time */
+:where(h1,h2,h3,p)>:where([lang=en]:first-child:nth-last-child(2),[lang=id]:last-child:nth-child(2)){display:block}
 html[data-l=en] [lang=id],html[data-l=id] [lang=en]{display:none}
 /* type */
 h1,h2,h3{font-stretch:110%;margin:0;text-wrap:balance}
