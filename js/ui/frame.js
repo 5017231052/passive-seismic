@@ -2,7 +2,7 @@
 
 document.write(`<header class="top">
     <div class="bar">
-      <a class="brand" href="#home"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 13h5l3-8 4 18 4-21 4 19 3-8h9" fill="none" stroke="#f6d51f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>${T('Passive seismic', 'Seismik pasif')}</span></a>
+      <a class="brand" href="./"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 13h5l3-8 4 18 4-21 4 19 3-8h9" fill="none" stroke="#f6d51f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>${T('Passive seismic', 'Seismik pasif')}</span></a>
       <ul class="menu">
         <li><button aria-expanded="false">${T('Basics', 'Dasar')}</button>
           <div class="drop">

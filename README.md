@@ -58,14 +58,14 @@ The outer braces keep the names of a lab to itself.
 
 A few names are short because they stand on nearly every line:
 
-| name | meaning |
-| --- | --- |
-| `$('id')` | the element with this id |
-| `T(English, Indonesian)` | text for the page |
+| name                      | meaning                                      |
+| ------------------------- | -------------------------------------------- |
+| `$('id')`                 | the element with this id                     |
+| `T(English, Indonesian)`  | text for the page                            |
 | `TM(English, Indonesian)` | the same, with its symbols drawn as formulas |
-| `L(English, Indonesian)` | plain text for canvases |
-| `P(English, Indonesian)` | a paragraph |
-| `M(html)` | draws the symbols in a sentence |
+| `L(English, Indonesian)`  | plain text for canvases                      |
+| `P(English, Indonesian)`  | a paragraph                                  |
+| `M(html)`                 | draws the symbols in a sentence              |
 
 Inside a drawing, `toX` and `toY` turn a value into a position on the canvas.
 

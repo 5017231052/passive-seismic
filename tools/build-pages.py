@@ -160,7 +160,7 @@ LANGUAGE_PAGE = """<!DOCTYPE html>
 <body>
 <script src="{katex}.js" integrity="sha384-thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5" crossorigin="anonymous"></script>
 {scripts}
-<script>route(true)</script>
+<script>startSite()</script>
 </body>
 </html>
 """

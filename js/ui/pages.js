@@ -88,9 +88,7 @@ function route(first) {
   linkClicked = false;
 }
 
-addEventListener('hashchange', () => route());
-
-addEventListener('click', event => {
+function openLink(event) {
   const link = event.target.closest('a[href^="#"]');
   if (!link) {
     return;
@@ -102,19 +100,25 @@ addEventListener('click', event => {
     event.preventDefault();
     route();
   }
-});
+}
 
-addEventListener(
-  'scroll',
-  () => {
-    if (pageOfHash(location.hash.slice(1)) === currentPage) {
-      lastScroll = scrollY;
-    }
-    updateRail();
-    toggleTopBar();
-  },
-  { passive: true },
-);
+function followScroll() {
+  if (pageOfHash(location.hash.slice(1)) === currentPage) {
+    lastScroll = scrollY;
+  }
+  updateRail();
+  toggleTopBar();
+}
+
+// The last line of every page calls this. Nothing may run before all files are loaded,
+// because the clock and the pages need tools from many of them
+function startSite() {
+  addEventListener('hashchange', () => route());
+  addEventListener('click', openLink);
+  addEventListener('scroll', followScroll, { passive: true });
+  requestAnimationFrame(tick);
+  route(true);
+}
 
 // ---------- section rail and top bar ----------
 
