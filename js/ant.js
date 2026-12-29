@@ -8,7 +8,11 @@ ${P('Drag the yellow stations. Every line is one virtual earthquake, red where t
 <div class="seg"><button class="go" id="t-add">${T('Add a station','Tambah stasiun')}</button><button class="go" id="t-del">${T('Remove one','Kurangi satu')}</button><button class="go" id="t-see" aria-pressed="false">${T('Show the hidden ground','Tampilkan bawah permukaan')}</button></div>
 <div class="read"><div><b id="t-n"></b>${T('stations','stasiun')}</div><div><b id="t-p"></b>${T('pairs','pasangan')}</div><div><b id="t-c"></b>${T('match with the truth (1 is perfect)','kecocokan dengan kondisi sebenarnya (1 berarti sempurna)')}</div></div>
 </div><div class="pair"><figure><canvas class="sq grab" id="t1" role="img" aria-label="Map with draggable stations and coloured paths. Use arrow keys to move the chosen station and space to choose the next one."></canvas><figcaption>${T('Your network','Jaringan Anda')}</figcaption></figure><figure><canvas class="sq" id="t2" role="img" aria-label="Velocity map recovered from the paths"></canvas><figcaption>${T('What ANT recovers','Hasil ANT')}</figcaption></figure></div></div></div></section>
-<nav class="rail" aria-label="ANT"><div class="in">${[['prepare','Prepare','Persiapan'],['correlate','Correlate','Korelasi'],['directions','Directions','Arah noise'],['stack','Stack','Stacking'],['ftan','Dispersion','Dispersi'],['map','Map','Peta'],['depth','Depth','Kedalaman'],['plan','Plan an array','Rancang jaringan']].map(([h,e,i])=>`<a href="#ant-${h}">${T(e,i)}</a>`).join('')}</div></nav>`
+<nav class="rail" aria-label="ANT"><div class="in">${[['steps','Overview','Gambaran umum'],['prepare','Prepare','Persiapan'],['correlate','Correlate','Korelasi'],['directions','Directions','Arah noise'],['stack','Stack','Stacking'],['reach','Period and depth','Periode dan kedalaman'],['ftan','Dispersion','Dispersi'],['map','Map','Peta'],['depth','Depth','Kedalaman'],['plan','Plan an array','Rancang jaringan']].map(([h,e,i])=>`<a href="#ant-${h}">${T(e,i)}</a>`).join('')}</div></nav>`
+
++`<section class="band" id="ant-steps"><div class="in"><h2>${T('From raw noise to a virtual earthquake','Dari noise mentah menjadi gempa virtual')}</h2>
+<ol class="st"><li><b>${T('Clean each record','Persiapan rekaman')}</b>${T('Remove the instrument response, trend and mean. Filter to the band of interest and drop windows that contain earthquakes.','Hilangkan respons instrumen, tren, dan nilai rata-rata. Saring pada pita frekuensi target dan buang jendela yang berisi gempa.')}</li><li><b>${T('Balance it','Penyeimbangan')}</b>${T('Temporal normalisation stops loud moments from dominating. Spectral whitening does the same for loud frequencies.','Temporal normalization mencegah getaran sesaat yang kuat mendominasi. Spectral whitening melakukan hal yang sama untuk frekuensi yang kuat.')}</li><li><b>${T('Correlate and stack','Korelasi dan stacking')}</b>${T('Slide one record past the other and add up the products. Repeat for weeks or months and sum.','Geser satu rekaman terhadap rekaman lain dan jumlahkan hasil kalinya. Ulangi selama berminggu-minggu atau berbulan-bulan, lalu jumlahkan.')}</li><li><b>${T('Read the EGF',"Membaca EGF")}</b>${T("The result is the Empirical Green's Function (EGF). Its direct Rayleigh wave feeds ANT. Its long fading tail, the coda, feeds ANAT.","Hasilnya adalah Empirical Green's Function (EGF). Gelombang Rayleigh langsungnya digunakan untuk ANT, sedangkan ekornya yang meluruh, yaitu koda, digunakan untuk ANAT.")}</li></ol>
+<div class="scroll chart"><svg id="flow" viewBox="0 0 760 640" role="img" aria-label="Flowchart: shared processing gives the EGF, ANT gives a 3-D Vs model, ANAT uses it to give a 3-D attenuation model, both go through resolution tests to joint interpretation"></svg></div></div></section>`
 
 +sec('ant-prepare',['Prepare each record','Persiapan setiap rekaman'],
 P('Processing starts with one station at a time: remove the instrument response, the mean and the trend, filter to the band of interest, then cut the record into windows (Bensen et al., 2007).','Pengolahan dimulai dari satu stasiun: hilangkan respons instrumen, nilai rata-rata, dan tren, saring pada pita target, lalu potong rekaman menjadi beberapa jendela waktu (Bensen dkk., 2007).')+
@@ -26,7 +30,7 @@ P('In practice: La Palma used 5-minute windows and dropped those with an earthqu
 +sec('ant-correlate',['Slide one record over the other','Geser satu rekaman terhadap rekaman lain'],
 P('Cross-correlation asks a simple question. If record B is shifted by a certain time, how well does it match record A? For every shift, multiply the two records sample by sample and add everything up.','Korelasi silang menjawab pertanyaan sederhana. Jika rekaman B digeser sejauh waktu tertentu, seberapa cocok dengan rekaman A? Untuk setiap pergeseran, kedua rekaman dikalikan sampel demi sampel lalu dijumlahkan. Secara matematis, korelasi silang dinyatakan sebagai berikut')+
 EQ('C<sub>12</sub>(t) = ∫<sub>0</sub><sup>t<sub>n</sub></sup> v<sub>1</sub>(τ) v<sub>2</sub>(t + τ) dτ')+
-P('When the shared wiggles line up, the products are positive and the sum is large. The shift at that moment is the travel time from A to B. A positive shift is called causal, a negative one acausal.','dengan v<sub>1</sub> dan v<sub>2</sub> adalah rekaman kedua stasiun, t adalah pergeseran waktu (lag), dan t<sub>n</sub> adalah panjang data. Ketika getaran yang sama berimpit, hasil kalinya positif dan jumlahnya besar. Pergeseran pada saat itu adalah waktu tempuh dari A ke B. Sisi lag positif disebut causal, sisi negatif disebut acausal.')+
+P('When the shared wiggles line up, the products are positive and the sum is large. The shift at that moment is the travel time from A to B. A positive shift is called causal, a negative one acausal. The time derivative of the stacked result approximates the Green\'s function between the stations, up to a scale factor.','dengan v<sub>1</sub> dan v<sub>2</sub> adalah rekaman kedua stasiun, t adalah pergeseran waktu (lag), dan t<sub>n</sub> adalah panjang data. Ketika getaran yang sama berimpit, hasil kalinya positif dan jumlahnya besar. Pergeseran pada saat itu adalah waktu tempuh dari A ke B. Sisi lag positif disebut causal, sisi negatif disebut acausal. Turunan hasil stacking terhadap waktu mendekati fungsi Green di antara kedua stasiun, dengan suatu faktor skala.')+
 P('Drag record B sideways and watch the lower curve appear. Stop where the sum is largest.','Geser rekaman B ke samping dan amati kurva bawah terbentuk. Berhentilah saat jumlahnya paling besar.','try'),
 cv('x1','height:380px','Record A, movable record B, their product and the correlation curve. Use the left and right arrow keys to shift record B.','grab')+
 `<div class="seg"><button class="go" id="x-go">${T('Sweep for me','Geser otomatis')}</button><button class="go" id="x-new">${T('New records','Rekaman baru')}</button></div>`+
@@ -49,6 +53,12 @@ P('Which periods pass 10 first, and which are still too weak after 400 windows?'
 cv('s1','height:220px','Stacked correlation')+cv('s2','height:200px','Signal-to-noise ratio for each period')+
 `<div class="ctl">${sl('s-n','Windows stacked','Jendela di-stack',0,13,1,3)}</div><div class="seg"><button class="go" id="s-f" aria-pressed="false">${T('Fold the two sides','Lipat kedua sisi')}</button></div>`+
 rd([['s-r','SNR of the whole trace','SNR seluruh rekaman'],['s-k','periods above 10','periode di atas 10','ant']]),1)
+
++sec('ant-reach',['Long waves reach deeper','Gelombang panjang menembus lebih dalam'],
+P('A Rayleigh wave fades with depth over a distance set by its wavelength. Rock is usually stiffer below, so long periods travel faster. This is dispersion, and it lets a measurement at the surface carry information about depth.','Gerakan gelombang Rayleigh berkurang terhadap kedalaman, dan jangkauannya ditentukan oleh panjang gelombang. Batuan umumnya lebih kaku di bagian dalam, sehingga periode panjang merambat lebih cepat. Sifat ini disebut dispersi, dan melalui dispersi pengukuran di permukaan membawa informasi kedalaman.')+
+P('Slide the period and watch how deep the grains still move.','Geser periodenya dan amati sampai kedalaman berapa butiran masih bergerak.','try'),
+`<div class="two">${cv('dr','height:340px','Grains rolling in ellipses that shrink with depth')}${cv('dp','height:340px','Depth sensitivity for the chosen period')}</div><div class="ctl">${sl('d-t','Period T','Periode T',2,10,.05,4)}</div>`+
+rd([['d-l','wavelength','panjang gelombang'],['d-z','rough depth, λ/3 to λ/2','perkiraan kedalaman, λ/3 sampai λ/2','anat'],['d-m','station spacing needed, 3λ','jarak stasiun minimum, 3λ']])+P('Simplified sensitivity, peaking at λ/3. Real kernels are computed from a velocity model, for example with disba. The motion is enlarged.','Sensitivitas yang disederhanakan, dengan puncak pada λ/3. Kernel sebenarnya dihitung dari model kecepatan, misalnya dengan disba. Gerakannya diperbesar.','note'))
 
 +sec('ant-ftan',['Pick the dispersion curve yourself','Pilih sendiri kurva dispersinya'],
 P('Long-period waves reach deeper and usually travel faster. Frequency-time analysis (FTAN) measures this. It passes the EGF through a narrow Gaussian filter around one period, finds the time τ when the envelope peaks, and moves on to the next period:','Gelombang berperiode panjang menjangkau lebih dalam dan umumnya merambat lebih cepat. Frequency-time analysis (FTAN) mengukur sifat ini. EGF disaring dengan filter Gaussian sempit di sekitar satu periode, waktu puncak envelope (τ) dicari, lalu proses diulang untuk periode berikutnya. Secara matematis, filter dan kecepatan grup dinyatakan sebagai berikut')+
@@ -93,17 +103,17 @@ P('A first estimate for flat, simple ground. Check it with depth kernels from yo
 +`<section class="band op" style="background:var(--anatbg)"><div class="in"><h2>${T('Low Vs: clay cap or reservoir?','Vs rendah: clay cap atau reservoir?')}</h2>${P('Velocity cannot always tell water locked in clay from water that flows through fractures. The same EGFs hold a second clue in their fading tail.','Kecepatan tidak selalu dapat membedakan air yang terikat di dalam lempung dari air yang mengalir di rekahan. EGF yang sama menyimpan petunjuk kedua pada ekornya yang meluruh.')}<a class="more" href="#anat">${T('Continue to ANAT','Lanjut ke ANAT')}</a></div></section>`;
 
 /* ---------- hero: drag the stations ---------- */
-const H=[[8,9],[20,6],[32,10],[34,24],[26,34],[12,33],[5,21],[19,20]],EXTRA=[[27,16],[13,14],[30,31],[8,28],[22,27],[36,16]];let hs=0,see=false,HQ;
+const H=[[8,9],[20,6],[32,10],[34,24],[26,34],[12,33],[5,21],[19,20]],EXTRA=[[27,16],[13,14],[30,31],[8,28],[22,27],[36,16]];let hs=0,see=false,HQ,HP=9,HA=[];
 const hTruth=(()=>{const o=new Float64Array(GN*GN),b=(x,y,a,c,s)=>Math.exp(-((x-a)**2+(y-c)**2)/s);for(let i=0;i<o.length;i++){const x=(i%GN+.5)*GD,y=(Math.floor(i/GN)+.5)*GD;o[i]=1.1*b(x,y,15,14,38)-.95*b(x,y,28,25,42)+.5*b(x,y,8,31,16)}return o})();
-function hero(){const q=pairs('ray',H,4),r=tomoRun('ray',q,hTruth,.45,.5,40);HQ=q;const avg=q.G.map((g,k)=>r.d[k]/g.reduce((a,b)=>a+b,0));
-  const[x,w,S]=grid('t1',see?hTruth:null,cV,[],{back:dark()?'rgb(20,28,62)':'rgb(247,246,240)'});
+function hero(){const q=pairs('ray',H,4),r=tomoRun('ray',q,hTruth,.45,.5,40);HQ=q;const avg=HA=q.G.map((g,k)=>r.d[k]/g.reduce((a,b)=>a+b,0));drawT1();grid('t2',r.m,cV,H,{r:4});set('t-n',H.length);set('t-p',q.P.length);set('t-c',num(r.corr,2))}
+function drawT1(){const q=HQ,avg=HA,[x,w,S]=grid('t1',see?hTruth:null,cV,[],{back:dark()?'rgb(20,28,62)':'rgb(247,246,240)'});
   q.P.forEach(([a,b],k)=>{line(x,[[H[a][0]*S,H[a][1]*S],[H[b][0]*S,H[b][1]*S]],see?K.ink:cV(avg[k]*1.5),see?1:3)});
-  H.forEach(([a,b],i)=>tri(x,a*S,b*S,i===hs?13:11,'#f6d51f','#0c1330'));
-  grid('t2',r.m,cV,H,{r:4});set('t-n',H.length);set('t-p',q.P.length);set('t-c',num(r.corr,2))}
-drag('t1',{hit(x,y,w){const S=w/40;return nearest(H.map(([a,b])=>[a*S,b*S]),x,y,Math.min(34,w*.13))>=0},move(x,y,w,h,first){const S=w/40;if(first)hs=nearest(H.map(([a,b])=>[a*S,b*S]),x,y,99);H[hs]=[clamp(x/S,1,39),clamp(y/S,1,39)];hero()},
+  if(HP<2.6)q.P.forEach(([a,b],k)=>{if(a!==hs&&b!==hs)return;const f=a===hs?H[a]:H[b],g=a===hs?H[b]:H[a],D=Math.hypot(f[0]-g[0],f[1]-g[1]),u=HP*(1-.38*clamp(avg[k]*1.5,-1,1))*20/D;if(u<1)dot(x,(f[0]+(g[0]-f[0])*u)*S,(f[1]+(g[1]-f[1])*u)*S,6,K.hot,K.bg);else if(u<1.5){x.beginPath();x.arc(g[0]*S,g[1]*S,12+(u-1)*44,0,TAU);x.globalAlpha=1.5-u;x.strokeStyle=K.hot;x.lineWidth=3;x.stroke();x.globalAlpha=1}});
+  H.forEach(([a,b],i)=>tri(x,a*S,b*S,i===hs?13:11,'#f6d51f','#0c1330'))}
+drag('t1',{hit(x,y,w){const S=w/40;return nearest(H.map(([a,b])=>[a*S,b*S]),x,y,Math.min(34,w*.13))>=0},move(x,y,w,h,first){const S=w/40;if(first)hs=nearest(H.map(([a,b])=>[a*S,b*S]),x,y,99);H[hs]=[clamp(x/S,1,39),clamp(y/S,1,39)];HP=9;hero()},up(){HP=0},
   key(a,b){if(!a&&!b)hs=(hs+1)%H.length;else H[hs]=[clamp(H[hs][0]+a,1,39),clamp(H[hs][1]+b,1,39)];hero()}});
-$('t-add').onclick=()=>{if(H.length<14){H.push(EXTRA[H.length-8]||[clamp(20+9*Math.sin(H.length*2),2,38),clamp(20+9*Math.cos(H.length*2),2,38)]);hs=H.length-1;hero()}};
-$('t-del').onclick=()=>{if(H.length>2){H.pop();hs=0;hero()}};$('t-see').onclick=e=>{see=!see;const b=$('t-see');b.classList.toggle('on',see);b.setAttribute('aria-pressed',see);hero()};
+$('t-add').onclick=()=>{if(H.length<14){H.push(EXTRA[H.length-8]||[clamp(20+9*Math.sin(H.length*2),2,38),clamp(20+9*Math.cos(H.length*2),2,38)]);hs=H.length-1;HP=0;hero()}};
+$('t-del').onclick=()=>{if(H.length>2){H.pop();hs=0;HP=0;hero()}};$('t-see').onclick=e=>{see=!see;const b=$('t-see');b.classList.toggle('on',see);b.setAttribute('aria-pressed',see);hero()};
 
 /* ---------- prepare ---------- */
 let RE=[],pO={norm:'raw',white:0,drop:0},pBusy=true;
@@ -147,22 +157,33 @@ function drawR(){const[x,w,h]=fit('r1'),cx=w/2,cy=h/2,R=Math.min(w,h)*.47,r=R*.7
   const B1=rPk(rBase,1),p=rPk(o,1),q=rPk(o,-1);set('r-a',num(p.a/B1.a*100)+'%');set('r-b',num(q.a/B1.a*100)+'%');const best=p.a>q.a?p.t-B1.t:-(q.t+B1.t);set('r-t',Math.max(p.a,q.a)>B1.a*.2?num(Math.abs(best),1)+' s':L('no arrival','tidak ada'))}
 // noise from the left passes A first, so it feeds the A→B (positive lag) side
 const rAt=(x,y,w,h)=>Math.floor(((Math.atan2(y-h/2,x-w/2)+TAU)%TAU)/TAU*RS)%RS;
-drag('r1',{hit:(x,y,w,h)=>{const r=Math.hypot(x-w/2,y-h/2);return r>w*.3&&r<w*.53},move(x,y,w,h,first){const k=rAt(x,y,w,h);if(first)rset=!ron[k];if(ron[k]!==rset){ron[k]=rset;press('r-p','');drawR()}else if(first)drawR()}});
-seg('r-p',v=>{ron=ron.map((_,k)=>{const c=Math.cos((k+.5)*TAU/RS);return v==='all'||(v==='side'&&Math.abs(c)<.75)||(v==='line'&&Math.abs(c)>.85)||(v==='east'&&c>.2)});drawR()});
+drag('r1',{hit:(x,y,w,h)=>{const r=Math.hypot(x-w/2,y-h/2);return r>w*.3&&r<w*.53},move(x,y,w,h,first){const k=rAt(x,y,w,h);if(first){delete tw.ring;rset=!ron[k]}if(ron[k]!==rset){ron[k]=rset;press('r-p','');drawR()}else if(first)drawR()}});
+seg('r-p',v=>{const to=ron.map((_,k)=>{const c=Math.cos((k+.5)*TAU/RS);return v==='all'||(v==='side'&&Math.abs(c)<.75)||(v==='line'&&Math.abs(c)>.85)||(v==='east'&&c>.2)}),a=ron.slice();tween('ring',700,p=>{ron=to.map((q,k)=>k<p*RS?q:a[k]);drawR()})});
 
 /* ---------- stack ---------- */
-const SN=[1,2,3,5,8,12,20,30,50,80,120,200,300,400],SP=[2,3,4,5,6,7,8,9,10],SD=20;let SV,snap=[],fold=false;
+const SN=[1,2,3,5,8,12,20,30,50,80,120,200,300,400],SP=[2,3,4,5,6,7,8,9,10],SD=20;let SV,snap=[],fold=false,fq=0;
 function drawS(){const[x,w,h]=fit('s1'),i=Math.min(val('s-n'),snap.length-1);if(i<0){txt(x,L('Stacking…','Menghitung…'),8,h/2,K.ink);return}const{R,I}=snap[i],c=synth(R,I),t1=SD/UMAX,t2=SD/UMIN;
-  let v=Array.from(c,(q,k)=>[LAG(k),q]);if(fold)v=v.filter(q=>q[0]>=0).map(([t],k)=>[t,(c[200+k]+c[200-k])/2]);const m=Math.max(...v.map(q=>Math.abs(q[1]))),X=t=>fold?6+t/50*(w-12):w/2+t/50*(w/2-6);
-  x.fillStyle=K.ant;x.globalAlpha=.16;for(const s of fold?[1]:[-1,1])x.fillRect(X(s>0?t1:-t2),16,X(t2)-X(t1),h-40);x.globalAlpha=1;line(x,v.map(([t,q])=>[X(t),h*.48-q/m*h*.36]),K.ink,2);for(const t of fold?[0,10,20,30,40]:[-40,-20,0,20,40])txt(x,t+(t===40?' s':''),X(t),h-4,K.ink,'center');
+  const o=1-fq,av=k=>(c[200+k]+c[200-k])/2,X=(t,s=1)=>t<0?X(-t,-1):o*(w/2+s*t/50*(w/2-6))+fq*(6+t/50*(w-12)),side=s=>Array.from({length:201},(_,k)=>[LAG(200+k),o*c[200+s*k]+fq*av(k),s]),m=c.reduce((a,q)=>Math.max(a,Math.abs(q)),0)*o+fq*Math.max(...Array.from({length:201},(_,k)=>Math.abs(av(k))));
+  x.fillStyle=K.ant;x.globalAlpha=.16;for(const s of fold?[1]:[-1,1]){const a=X(t1,s),b=X(t2,s);x.fillRect(Math.min(a,b),16,Math.abs(b-a),h-40)}x.globalAlpha=1;for(const s of[-1,1])line(x,side(s).map(([t,q])=>[X(t,s),h*.48-q/m*h*.36]),s<0&&fq?K.ant:K.ink,2);for(const t of fold?[0,10,20,30,40]:[-40,-20,0,20,40])txt(x,t+(t===40?' s':''),X(t),h-4,K.ink,'center');
   const f=synth(R,Float64Array.from(I,(q)=>fold?0:q)),sn=Virtual.snr(f,SD);
   const ts=Array.from({length:180},(_,k)=>k*.28),per=SP.map(T=>{const e=envAt(R,T,16,ts),s=Math.max(...e.filter((_,k)=>ts[k]>=t1*.9&&ts[k]<=t2)),n=e.filter((_,k)=>ts[k]>t2+3);return s/Math.sqrt(n.reduce((a,b)=>a+b*b,0)/n.length)});
   const[y,W,H2]=fit('s2'),l=34,mx=Math.max(24,...per)*1.05,Y=q=>H2-40-q/mx*(H2-52),bw=(W-l)/SP.length;per.forEach((q,k)=>{y.fillStyle=q>=10?K.ant:K.line;y.fillRect(l+k*bw+4,Y(q),bw-8,H2-40-Y(q));txt(y,SP[k],l+(k+.5)*bw,H2-22,K.ink,'center')});dash(y,[[l,Y(10)],[W,Y(10)]],K.hot,2);txt(y,'10',l-6,Y(10)+5,K.hot,'right');txt(y,L('Period (s)','Periode (s)'),l+(W-l)/2,H2-4,K.ink,'center');vtxt(y,'SNR',11,H2/2-14,K.ink);
   set('s-no',num(SN[i]));set('s-r',num(sn.snr,1));set('s-k',per.filter(q=>q>=10).length+L(' of ',' dari ')+SP.length)}
-slide(['s-n'],()=>drawS());$('s-f').onclick=()=>{fold=!fold;$('s-f').classList.toggle('on',fold);$('s-f').setAttribute('aria-pressed',fold);drawS()};
+slide(['s-n'],()=>drawS());$('s-f').onclick=()=>{fold=!fold;$('s-f').classList.toggle('on',fold);$('s-f').setAttribute('aria-pressed',fold);const a=fq;tween('fold',800,p=>{fq=a+(fold-a)*p;drawS()})};
 const SB=[['Way Ratai',7],['California',30],['Hululais',30],['Lombok',38],['La Palma',60,'30–60'],['Agung–Batur',60],['Central Java|Jawa Tengah',150],['Merapi',300],['Lusi',300],['Ebeko',365]].sort((a,b)=>a[1]-b[1]);
 const sBars=()=>{$('s-b').innerHTML=SB.map(([n,d,t])=>{const[a,b]=n.split('|');return`<div><span>${L(a,b||a)}</span><i style="width:${d/365*58}%"><span>${d>=300?'± ':''}${t||d} ${L('days','hari')}</span></i></div>`}).join('')};
 
+/* ---------- period and depth ---------- */
+function drawDp(){const[x,w,h]=fit('dp'),T=val('d-t'),l=40,H=h-44,W=w-l-10,zm=8,Y=z=>8+z/zm*H;
+  const cur=T=>{const la=cPh(1/T)*T,p=[];for(let i=0;i<=80;i++){const z=zm*i/80;p.push([l+W*.94*(3*z/la)*Math.exp(1-3*z/la),Y(z)])}return p},la=cPh(1/T)*T;
+  for(const q of[2,4,6,8,10])line(x,cur(q),K.line,2);
+  x.fillStyle=K.anat;x.globalAlpha=.18;x.fillRect(l,Y(la/3),W,Y(la/2)-Y(la/3));x.globalAlpha=1;line(x,cur(T),K.anat,4);line(x,[[l,8],[l+W,8]],K.ink,2);line(x,[[l,8],[l,8+H]],K.ink,1);
+  for(const z of[0,2,4,6,8])txt(x,z,l-6,Y(z)+(z?5:8),K.ink,'right');txt(x,'λ/3–λ/2',l+8,Y(la/2)+18,K.anat);
+  txt(x,L('Sensitivity →','Sensitivitas →'),l,h-6,K.ink);x.save();x.translate(12,8+H/2);x.rotate(-Math.PI/2);txt(x,L('Depth (km)','Kedalaman (km)'),0,0,K.ink,'center');x.restore();
+  $('d-to').textContent=num(T,2)+' s';$('d-l').textContent=num(la,1)+' km';$('d-z').textContent=num(la/3,1)+'–'+num(la/2,1)+' km';$('d-m').textContent=num(3*la,1)+' km'}
+function drawDr(){const[x,w,h]=fit('dr'),T=val('d-t'),la=cPh(1/T)*T,X=q=>10+q/12*(w-20),Y=z=>30+z/8*(h-44),u=(w-20)/12*.36;for(let z=0;z<=8;z+=.5)for(let q=0;q<=12;q+=.75){const e=Math.exp(-TAU*z/la*.62),p=TAU*q/la-clock*TAU/Math.max(1.6,T*.6);dot(x,X(q)+u*.75*e*Math.sin(p),Y(z)-u*e*Math.cos(p),z?2.6+1.6*e:4.2,mix(K.line,K.ant,e*1.6))}
+  dash(x,[[0,Y(la/3)],[w,Y(la/3)]],K.anat,2);dash(x,[[0,Y(la/2)],[w,Y(la/2)]],K.anat,2)}
+slide(['d-t'],()=>{drawDp();if(still)drawDr()});
 /* ---------- FTAN ---------- */
 let FV={},fP=[],fT=5,fShow=false;const F0=2,F1=10,U0=.35,U1=1.6,FG={l:44,t:8,b:40};
 const fv=()=>{const d=val('f-d');return FV[d]||(FV[d]=new Virtual(d).run(180))};
@@ -179,10 +200,10 @@ function drawF(){const d=val('f-d'),al=val('f-a'),V=fv(),[x,w,h]=fit('f1'),W=w-F
   const[y,W2,H2]=fit('f2'),ts=Array.from({length:320},(_,i)=>i/320*(d/U0*1.05)),wv=envAt(V.R,fT,al,ts,true),en=envAt(V.R,fT,al,ts),m=Math.max(...en),XT=t=>t/ts[319]*W2;line(y,ts.map((t,i)=>[XT(t),H2*.5-wv[i]/m*H2*.32]),K.ink,1.3);for(const s of[1,-1])line(y,ts.map((t,i)=>[XT(t),H2*.5-s*en[i]/m*H2*.32]),K.ant,2);const pk=fP[Math.round((fT-F0)/.25)];if(pk)line(y,[[XT(d/pk),4],[XT(d/pk),H2-18]],K.hot,3);
   txt(y,'T = '+num(fT,2)+' s',W2-2,14,K.ink,'right');txt(y,'0',2,H2-3,K.ink);txt(y,num(ts[319])+' s',W2-2,H2-3,K.ink,'right');
   set('f-do',d+' km');set('f-ao',al);let e=[],o=[];fP.forEach((u,i)=>{if(!u)return;const T=F0+i*.25,q=Math.abs(u/uGr(1/T)-1)*100;(T<=tc?e:o).push(q)});const av=a=>a.length?num(a.reduce((p,q)=>p+q,0)/a.length,1)+'%':'–';set('f-n',e.length+o.length+' / 33');set('f-e',av(e));set('f-o',av(o))}
-let fl;drag('f1',{hit:(x,y,w,h)=>x>FG.l&&y<h-FG.b,move(x,y,w,h,first){const i=clamp(Math.round((x-FG.l)/(w-FG.l-6)*32),0,32),u=clamp(U1-(y-FG.t)/(h-FG.t-FG.b)*(U1-U0),U0,U1);if(first)fl=null;const a=fl||[i,u],n=Math.abs(i-a[0]);for(let q=0;q<=n;q++){const t=n?q/n:1;fP[Math.round(a[0]+(i-a[0])*t)]=a[1]+(u-a[1])*t}for(let q=0;q<33;q++)fP[q]=fP[q]||0;fl=[i,u];fT=F0+i*.25;drawF()}});
-$('f-cl').onclick=()=>{fP=[];drawF()};$('f-tr').onclick=()=>{fShow=!fShow;$('f-tr').classList.toggle('on',fShow);$('f-tr').setAttribute('aria-pressed',fShow);drawF()};
-$('f-au').onclick=()=>{const d=val('f-d'),al=val('f-a'),V=fv();fP=Array.from({length:33},(_,i)=>{const e=fEnv(V.R,d,F0+i*.25,al),j=e.indexOf(Math.max(...e));return U1-(U1-U0)*(j+.5)/70});drawF()};
-slide(['f-a'],()=>drawF());slide(['f-d'],()=>{set('f-do',val('f-d')+' km')});$('f-d').addEventListener('change',()=>{fP=[];drawF()});
+let fl;drag('f1',{hit:(x,y,w,h)=>x>FG.l&&y<h-FG.b,move(x,y,w,h,first){const i=clamp(Math.round((x-FG.l)/(w-FG.l-6)*32),0,32),u=clamp(U1-(y-FG.t)/(h-FG.t-FG.b)*(U1-U0),U0,U1);if(first){fl=null;delete tw.pick}const a=fl||[i,u],n=Math.abs(i-a[0]);for(let q=0;q<=n;q++){const t=n?q/n:1;fP[Math.round(a[0]+(i-a[0])*t)]=a[1]+(u-a[1])*t}for(let q=0;q<33;q++)fP[q]=fP[q]||0;fl=[i,u];fT=F0+i*.25;drawF()}});
+$('f-cl').onclick=()=>{delete tw.pick;fP=[];drawF()};$('f-tr').onclick=()=>{fShow=!fShow;$('f-tr').classList.toggle('on',fShow);$('f-tr').setAttribute('aria-pressed',fShow);drawF()};
+$('f-au').onclick=()=>{const d=val('f-d'),al=val('f-a'),V=fv();fP=Array.from({length:33},(_,i)=>{const e=fEnv(V.R,d,F0+i*.25,al),j=e.indexOf(Math.max(...e));return U1-(U1-U0)*(j+.5)/70});const a=fP;tween('pick',1100,p=>{const n=Math.max(1,Math.round(p*33));fP=a.map((u,i)=>i<n?u:0);fT=F0+(n-1)*.25;drawF()})};
+slide(['f-a'],()=>drawF());slide(['f-d'],()=>{set('f-do',val('f-d')+' km')});settle(['f-d'],()=>{delete tw.pick;fP=[];drawF()});
 
 /* ---------- depth ---------- */
 const DD=[.4,.9,1.8],DT=Array.from({length:13},(_,i)=>.6*(9/.6)**(i/12)),TRUE=[.62,1.25,2.05,2.95],DU=TRUE.map((_,i)=>0);let dObs,fitM=[],dN=0,dRun=false,dTrue=false;
@@ -211,10 +232,26 @@ let nr=3;function drawN(){const z=val('n-z'),v=val('n-v'),n=val('n-n'),la=2.5*z,
   set('n-zo',num(z,1)+' km');set('n-vo',num(v,1)+' km/s');set('n-no',n);set('n-l',num(la,1)+' km');set('n-t',num(la/v,1)+' s');set('n-d',num(D,1)+' km');set('n-p',num(n*(n-1)/2));set('n-s',num(D/Math.sqrt(2)/Math.sqrt(n),1)+' km')}
 slide(['n-z','n-v','n-n'],()=>drawN());seg('n-r',v=>{nr=+v;drawN()});
 
+/* ---------- workflow chart, black on white ---------- */
+function flow(){const cx=[70,200,330,460],cy=[118,268,418,568],B=84,o=[];
+  const t=(x,y,s)=>{const a=s.split('|');return a.map((q,i)=>`<text x="${x}" y="${y+5+(i-(a.length-1)/2)*15}" text-anchor="middle" stroke="none" fill="#000">${q}</text>`).join('')};
+  const box=(c,r,s)=>`<rect x="${cx[c]-42}" y="${cy[r]-42}" width="84" height="84" fill="#fff"/>`+t(cx[c],cy[r],s),par=(c,r,s)=>`<path d="M${cx[c]-36} ${cy[r]-32}H${cx[c]+54}L${cx[c]+36} ${cy[r]+32}H${cx[c]-54}Z" fill="#fff"/>`+t(cx[c],cy[r],s),
+   el=(x,y,s)=>`<ellipse cx="${x}" cy="${y}" rx="44" ry="20" fill="#fff"/>`+t(x,y,s),ar=d=>`<path d="${d}" fill="none" marker-end="url(#ah)"/>`,E=(c,r,p)=>cx[c]+(p?45:42);
+  const st=[L('Shared|processing','Pengolahan|bersama'),'ANT','ANAT',L('Resolution and|interpretation','Resolusi dan|interpretasi')];
+  st.forEach((s,r)=>o.push(`<rect x="8" y="${cy[r]-56}" width="532" height="112" fill="none" stroke-dasharray="3 4"/><g font-weight="700" font-size="15">${t(652,cy[r],s)}</g>`));
+  o.push(ar(`M70 42V${cy[0]-32}`),el(70,22,L('Start','Mulai')),par(0,0,L('Continuous|noise','Noise|kontinu')),box(1,0,L('Pre-|processing','Pra-|pengolahan')),box(2,0,L('Correlate|and stack','Korelasi|dan|stacking')),par(3,0,'EGF'),
+   box(0,1,L('FTAN|dispersion','Dispersi|FTAN')),box(1,1,L('Group|velocity|maps','Peta|kecepatan|grup')),box(2,1,L('Vs depth|inversion','Inversi|kedalaman|Vs')),par(3,1,L('3-D Vs','Vs 3D')),
+   box(0,2,L('Coda|Qc','Qc|koda')),box(1,2,L('1/Qc maps|(kernel)','Peta 1/Qc|(kernel)')),box(2,2,L('Depth|inversion','Inversi|kedalaman')),par(3,2,L('3-D 1/Qc','1/Qc 3D')),
+   box(3,3,L('Resolution|tests','Uji|resolusi')),box(2,3,L('Joint|reading','Interpretasi|gabungan')),el(cx[1],cy[3],L('End','Selesai')));
+  for(let r=0;r<3;r++)o.push(ar(`M${E(0,r,!r)} ${cy[r]}H${E(1,r)-84}`),ar(`M${E(1,r)} ${cy[r]}H${E(2,r)-84}`),ar(`M${E(2,r)} ${cy[r]}H${cx[3]-45}`));
+  o.push(ar(`M460 ${cy[0]+32}V193H70V${cy[1]-42}`),ar(`M70 193H-8V${cy[2]}H28`),ar(`M460 ${cy[1]+32}V343H330V${cy[2]-42}`),ar(`M460 ${cy[2]+32}V${cy[3]-42}`),ar(`M505 ${cy[1]}H560V${cy[3]}H502`),ar(`M418 ${cy[3]}H372`),ar(`M288 ${cy[3]}H244`));
+  $('flow').innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs><g transform="translate(24 0)" stroke="#000" stroke-width="1.5" font-family="Helvetica,Arial,sans-serif" font-size="13">${o.join('')}</g>`}
+
 const paint=paintLab('ant-paint','ray');
 START.ant=()=>{xNew();const r=rng(3);dObs=dCurve(TRUE).map(u=>u*(1+.012*gauss(r)));
   const mk=recordMaker();slices(()=>{const q=mk.next();if(!q.done)RE.push(q.value);return!q.done},()=>{pBusy=false;if(cur==='ant')drawP()});
   SV=new Virtual(SD,0,5);slices(()=>{SV.win();if(SN.includes(SV.n)){snap.push({R:SV.R.slice(),I:SV.I.slice()});if(SV.n===SN[val('s-n')]&&cur==='ant')drawS()}return SV.n<400},()=>cur==='ant'&&drawS());
+  if(!still){anim('t1',d=>{if(HP<2.6){HP+=d;drawT1()}});anim('dr',drawDr);HP=0}
   anim('x1',()=>{if(xauto){xl=Math.min(12,xl+.1);drawX();if(xl>=12){xauto=0;xl=(xc.indexOf(1)-120)*XDT;drawX()}}})};
-onDraw('ant',hero,drawP,drawX,drawR,drawS,sBars,drawF,paint,drawD,drawN);
+onDraw('ant',hero,flow,drawDp,drawDr,drawP,drawX,drawR,drawS,sBars,drawF,paint,drawD,drawN);
 }

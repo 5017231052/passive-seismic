@@ -3,30 +3,34 @@
 <head>
 <meta charset="utf-8">
 <title>ANT and ANAT explained</title>
-<meta name="description" content="Interactive lessons on passive seismology for geothermal fields: ambient noise tomography (ANT) and attenuation tomography (ANAT), in English and Bahasa Indonesia.">
+<meta name="description" content="Interactive lessons on passive seismology, from what a wave is to ambient noise tomography (ANT) and attenuation tomography (ANAT), in English and Bahasa Indonesia.">
 <meta property="og:title" content="ANT and ANAT explained">
-<meta property="og:description" content="Interactive lessons on passive seismology for geothermal fields: ambient noise tomography (ANT) and attenuation tomography (ANAT), in English and Bahasa Indonesia.">
+<meta property="og:description" content="Interactive lessons on passive seismology, from what a wave is to ambient noise tomography (ANT) and attenuation tomography (ANAT), in English and Bahasa Indonesia.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%2314140f'/%3E%3Cpath d='M3 17h4l3-8 4 18 4-21 4 19 3-8h6' fill='none' stroke='%23f6d51f' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital@1&display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script>{const h=location.hash.slice(1);document.documentElement.dataset.page=/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':'home'}</script>
+<script>{const h=location.hash.slice(1);document.documentElement.dataset.page=/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(field|read|cases|limits|sources|contact)$/.test(h)?'field':'home'}</script>
 </head>
 <body>
 <header class="top"><div class="bar">
 <a class="brand" href="#home"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 13h5l3-8 4 18 4-21 4 19 3-8h9" fill="none" stroke="#f6d51f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><span><span lang="en">Passive seismic</span><span lang="id">Seismik pasif</span></span></a>
 <ul class="menu">
 <li><button aria-expanded="false"><span lang="en">Basics</span><span lang="id">Dasar</span></button><div class="drop"><div class="in c4">
-<a href="#earth-lab"><b><span lang="en">Inside the Earth</span><span lang="id">Interior Bumi</span></b><span lang="en">Move a station around the globe and find the shadow zones</span><span lang="id">Pindahkan stasiun mengelilingi Bumi dan temukan zona bayangan</span></a>
-<a href="#waves"><b><span lang="en">Wave types</span><span lang="id">Jenis gelombang</span></b><span lang="en">P, S, Rayleigh and Love in motion</span><span lang="id">Gerak gelombang P, S, Rayleigh, dan Love</span></a>
-<a href="#passive"><b><span lang="en">Passive surveys and noise</span><span lang="id">Survei pasif dan <i>noise</i></span></b><span lang="en">Who shakes the ground, and at which periods</span><span lang="id">Sumber getaran tanah dan rentang periodenya</span></a>
-<a href="#methods"><b><span lang="en">Choose a method</span><span lang="id">Memilih metode</span></b><span lang="en">Start from your question about the ground</span><span lang="id">Mulai dari pertanyaan tentang bawah permukaan</span></a>
+<a href="#home-top"><b><span lang="en">1. Arrival times</span><span lang="id">1. Waktu tiba</span></b><span lang="en">Tap an island and find the source</span><span lang="id">Ketuk pulau dan cari sumbernya</span></a>
+<a href="#wave"><b><span lang="en">2. Anatomy of a wave</span><span lang="id">2. Bagian gelombang</span></b><span lang="en">Period, frequency, wavelength, speed</span><span lang="id">Periode, frekuensi, panjang gelombang, kecepatan</span></a>
+<a href="#waves"><b><span lang="en">3. Wave types</span><span lang="id">3. Jenis gelombang</span></b><span lang="en">P, S, Rayleigh and Love in motion</span><span lang="id">Gerak gelombang P, S, Rayleigh, dan Love</span></a>
+<a href="#seismometer"><b><span lang="en">4. The seismometer</span><span lang="id">4. Seismometer</span></b><span lang="en">Shake one and see what it records</span><span lang="id">Goyangkan dan lihat rekamannya</span></a>
+<a href="#earth-lab"><b><span lang="en">5. Inside the Earth</span><span lang="id">5. Interior Bumi</span></b><span lang="en">Find the shadow zones</span><span lang="id">Temukan zona bayangan</span></a>
+<a href="#rock"><b><span lang="en">6. What rock does</span><span lang="id">6. Pengaruh batuan</span></b><span lang="en">Slower and weaker waves</span><span lang="id">Gelombang melambat dan melemah</span></a>
+<a href="#passive"><b><span lang="en">7. Noise</span><span lang="id">7. Noise</span></b><span lang="en">Who shakes the ground, and how fast</span><span lang="id">Sumber getaran dan periodenya</span></a>
+<a href="#virtual"><b><span lang="en">8. Virtual earthquake</span><span lang="id">8. Gempa virtual</span></b><span lang="en">Two stations and a lot of patience</span><span lang="id">Dua stasiun dan perekaman yang lama</span></a>
 </div></div></li>
 <li><button aria-expanded="false"><span lang="en">Methods</span><span lang="id">Metode</span></button><div class="drop"><div class="in cm">
 <a class="tile" style="background:var(--antbg)" href="#ant"><svg viewBox="0 0 300 92" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M20 70L90 20L170 62L270 26M20 70L170 62M90 20L270 26M20 70L270 26" stroke="#ffffff90" stroke-width="2" fill="none"/><path d="M12 63h16l-8 14zM82 13h16l-8 14zM162 55h16l-8 14zM262 19h16l-8 14z" fill="#f6d51f"/></svg><b>ANT</b><span lang="en">How fast does the wave travel? The full workflow, from raw noise to a velocity model.</span><span lang="id">Seberapa cepat gelombang merambat? Alur lengkap dari <i>noise</i> mentah sampai model kecepatan.</span></a>
 <a class="tile" style="background:var(--anatbg)" href="#anat"><svg viewBox="0 0 300 92" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M10 50C18 0 30 0 38 50S58 100 68 50S86 10 96 50S114 84 124 50S142 24 152 50S168 70 178 50S194 36 204 50S218 58 228 50H290" stroke="#fff" stroke-width="4" fill="none"/></svg><b>ANAT</b><span lang="en">How quickly does it fade? Coda, Qc and what fluids do to a wave.</span><span lang="id">Seberapa cepat gelombang meluruh? Koda, Qc, dan pengaruh fluida.</span></a>
-<div><h3><span lang="en">Coming soon</span><span lang="id">Segera hadir</span></h3><div class="soon"><b>MEQ</b><span lang="en">Locating microearthquakes</span><span lang="id">Penentuan lokasi gempa mikro</span></div><div class="soon"><b>HVSR</b><span lang="en">Soft soil from a single station</span><span lang="id">Lapisan lunak dari satu stasiun</span></div></div>
+<div><a href="#methods"><b><span lang="en">Choose a method</span><span lang="id">Memilih metode</span></b><span lang="en">Start from your question about the ground</span><span lang="id">Mulai dari pertanyaan tentang bawah permukaan</span></a><h3><span lang="en">Coming soon</span><span lang="id">Segera hadir</span></h3><div class="soon"><b>MEQ</b><span lang="en">Locating microearthquakes</span><span lang="id">Penentuan lokasi gempa mikro</span></div><div class="soon"><b>HVSR</b><span lang="en">Soft soil from a single station</span><span lang="id">Lapisan lunak dari satu stasiun</span></div></div>
 </div></div></li>
 <li><button aria-expanded="false"><span lang="en">Labs</span><span lang="id">Laboratorium</span></button><div class="drop"><div class="in c4">
 <div><h3>ANT</h3><a href="#ant-prepare"><b><span lang="en">Tame an earthquake</span><span lang="id">Redam gempa</span></b></a><a href="#ant-correlate"><b><span lang="en">Slide two records</span><span lang="id">Geser dua rekaman</span></b></a><a href="#ant-directions"><b><span lang="en">Silence the noise</span><span lang="id">Matikan arah <i>noise</i></span></b></a><a href="#ant-stack"><b><span lang="en">Stack and SNR</span><span lang="id"><i>Stacking</i> dan SNR</span></b></a></div>
@@ -48,16 +52,31 @@
 <main id="p-home" tabindex="-1">
 <section class="band hero poster" id="home-top"><div class="in">
 <div class="head">
-<h1><span lang="en">Imaging the Earth with its own noise</span><span lang="id">Mencitrakan Bumi dari noise alaminya</span></h1>
-<p class="lead"><span lang="en">The ground never stops shaking. Compare that shaking at two stations for long enough and one station starts to act like an earthquake recorded by the other. ANT and ANAT are both built on this result.</span><span lang="id">Tanah tidak pernah berhenti bergetar. Jika getaran di dua stasiun dibandingkan cukup lama, satu stasiun akan berperan seperti sumber gempa yang direkam oleh stasiun lainnya. ANT dan ANAT dibangun dari hasil ini.</span></p>
+<h1><span lang="en">How waves reveal what lies underground</span><span lang="id">Bagaimana gelombang menunjukkan isi Bumi</span></h1>
+<p class="lead"><span lang="en">This page starts from zero. Eight short lessons go from a single shake to the idea behind ANT and ANAT, and each one has something to tap, drag or slide. The detailed methods have their own pages.</span><span lang="id">Halaman ini dimulai dari nol. Delapan pelajaran singkat membawa Anda dari satu getaran sampai gagasan di balik ANT dan ANAT. Setiap pelajaran dapat diketuk atau digeser. Metode yang lebih rinci memiliki halaman tersendiri.</span></p>
 </div>
+<div class="stage scene">
+<canvas id="htap" class="grab" role="img" aria-label="Map of an island with three seismometers. Tap to start a wave. Drag a seismometer to move it."></canvas>
+<canvas id="htrc" role="img" aria-label="Shaking recorded at stations A, B and C against time"></canvas>
+</div>
+<div class="strip">
+<div><h2 class="h3"><span lang="en">1. A wave needs time to arrive</span><span lang="id">1. Gelombang memerlukan waktu untuk tiba</span></h2><p><span lang="en">Tap anywhere on the map. The farther a station is, the later it shakes, because distance = speed × time. Then press Find the source: each station knows only how far away the shake was, and the three circles meet at one point.</span><span lang="id">Ketuk peta di mana saja. Makin jauh stasiun, makin lambat getarannya tiba, karena jarak = kecepatan × waktu. Lalu tekan Cari sumbernya. Setiap stasiun hanya mengetahui jarak ke sumber, dan ketiga lingkaran bertemu di satu titik.</span></p></div>
+<div><div class="ctl"><label for="hg-v"><span lang="en">Wave speed</span><span lang="id">Kecepatan gelombang</span><output id="hg-vo"></output><input type="range" id="hg-v" min="2" max="6" step=".1" value="3"></label></div>
+<div class="seg"><button class="go" id="hg-go"><span lang="en">Shake again</span><span lang="id">Getarkan lagi</span></button><button class="go" id="hg-loc"><span lang="en">Find the source</span><span lang="id">Cari sumbernya</span></button></div></div>
+<div><div class="read"><div><b id="hg-a"></b><span lang="en">arrives at A</span><span lang="id">tiba di A</span></div><div><b id="hg-b"></b><span lang="en">arrives at B</span><span lang="id">tiba di B</span></div><div><b id="hg-c"></b><span lang="en">arrives at C</span><span lang="id">tiba di C</span></div></div></div>
+</div></div></section>
+<nav class="rail" aria-label="Lessons"><div class="in"><a href="#wave"><span lang="en">Anatomy of a wave</span><span lang="id">Bagian gelombang</span></a><a href="#waves"><span lang="en">Wave types</span><span lang="id">Jenis gelombang</span></a><a href="#seismometer"><span lang="en">Seismometer</span><span lang="id">Seismometer</span></a><a href="#earth-lab"><span lang="en">Inside the Earth</span><span lang="id">Interior Bumi</span></a><a href="#rock"><span lang="en">Rock</span><span lang="id">Batuan</span></a><a href="#passive"><span lang="en">Noise</span><span lang="id">Noise</span></a><a href="#virtual"><span lang="en">Virtual earthquake</span><span lang="id">Gempa virtual</span></a><a href="#methods"><span lang="en">Choose a method</span><span lang="id">Pilih metode</span></a></div></nav>
+<div id="lessons"></div>
+<section class="band poster" id="virtual"><div class="in">
+<div class="head"><h2><span lang="en">8. Two stations turn noise into an earthquake</span><span lang="id">8. Dua stasiun mengubah noise menjadi gempa</span></h2>
+<p><span lang="en">Now put the lessons together. Waves from the sea cross the island all the time. Some of them pass A first and B a little later, always with the same delay. Compare the two records for long enough and that delay stands out, as if an earthquake at A had been recorded at B.</span><span lang="id">Sekarang gabungkan semua pelajaran. Gelombang dari laut terus melintasi pulau. Sebagian melewati A lebih dahulu lalu B, selalu dengan selisih waktu yang sama. Jika kedua rekaman dibandingkan cukup lama, selisih itu akan terlihat jelas, seolah-olah gempa di A terekam di B.</span></p></div>
 <div class="stage scene">
 <canvas id="map" role="img" aria-label="Map of a volcanic island with stations A and B, surrounded by noise sources in the sea sending out waves"></canvas>
 <canvas id="cc" role="img" aria-label="Noise recorded at A and B, and their stacked cross-correlation with arrivals on both sides of zero lag"></canvas>
 </div>
 <div class="strip">
 <div>
-<p class="try"><span lang="en">Try it: start from one window and watch the two arrivals grow out of the noise. Then push the noise to the east. The amplitudes become unequal while the arrival times barely move. Synthetic simulation.</span><span lang="id">Coba: mulai dari satu jendela dan amati dua sinyal muncul dari noise. Lalu geser arah noise ke timur. Amplitudo kedua sisi menjadi berbeda, sedangkan waktu tibanya hampir tidak berubah. Simulasi sintetis.</span></p>
+<p class="try"><span lang="en">Start from one window and watch two peaks grow out of the noise. Then slide the noise to the east: the heights change, the times barely move.</span><span lang="id">Mulai dari satu jendela dan amati dua puncak muncul dari noise. Lalu geser arah noise ke timur. Tingginya berubah, sedangkan waktunya hampir tetap.</span></p><p class="note" style="margin-top:12px"><span lang="en">Each comparison is called a cross-correlation, and adding many of them is called stacking. Synthetic simulation.</span><span lang="id">Perbandingan ini disebut korelasi silang, dan penjumlahan banyak hasilnya disebut stacking. Simulasi sintetis.</span></p>
 </div><div>
 <div class="ctl">
 <label for="h-d"><span lang="en">Distance from A to B</span><span lang="id">Jarak A ke B</span><output id="h-do"></output><input type="range" id="h-d" min="4" max="20" step="1" value="12"></label>
@@ -69,7 +88,7 @@
 </div></div>
 </div></section>
 <section class="band" id="methods"><div class="in">
-<div class="head"><h2><span lang="en">Choose your question, then the method</span><span lang="id">Tentukan pertanyaannya, lalu metodenya</span></h2>
+<div class="head"><h2><span lang="en">Next: choose your question, then the method</span><span lang="id">Berikutnya: tentukan pertanyaannya, lalu metodenya</span></h2>
 <p><span lang="en">Four passive methods use the same seismometers and answer different questions. Pick the one closest to yours.</span><span lang="id">Empat metode pasif menggunakan seismometer yang sama dan menjawab pertanyaan yang berbeda. Pilih pertanyaan yang paling dekat dengan kebutuhan Anda.</span></p></div>
 <div class="seg" id="q-s"><button data-v="ant" aria-pressed="false"><span lang="en">Where does rock get slow at depth?</span><span lang="id">Di mana batuan menjadi lambat di kedalaman?</span></button><button data-v="anat" aria-pressed="false"><span lang="en">Where does rock absorb energy, perhaps through fluid?</span><span lang="id">Di mana batuan menyerap energi, mungkin karena fluida?</span></button><button data-v="meq" aria-pressed="false"><span lang="en">Where is rock breaking now?</span><span lang="id">Di mana batuan sedang retak?</span></button><button data-v="hvsr" aria-pressed="false"><span lang="en">How thick is the soft soil here?</span><span lang="id">Seberapa tebal lapisan lunak di sini?</span></button></div>
 <div class="doors" id="doors">
@@ -79,128 +98,12 @@
 <div class="off" data-v="hvsr"><svg viewBox="0 0 300 92" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M10 78C60 76 78 70 96 16C112 66 130 74 170 72S250 76 280 78" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M96 16V84" stroke="var(--ink)" stroke-dasharray="4 5" stroke-width="2"/></svg><b>HVSR</b><p><span lang="en">Horizontal-to-vertical ratio. Uses one station. Gives the resonance frequency of the soft layer.</span><span lang="id">Rasio horizontal terhadap vertikal. Cukup satu stasiun. Menghasilkan frekuensi resonansi lapisan lunak.</span></p><em><span lang="en">Coming soon</span><span lang="id">Segera hadir</span></em></div>
 </div></div></section>
 
-<section class="band" id="basics"><div class="in">
-<h2><span lang="en">Start with the Earth</span><span lang="id">Mulai dari Bumi</span></h2>
-<div class="lab" id="earth-lab"><div>
-<h3><span lang="en">Waves are how we see inside</span><span lang="id">Gelombang adalah cara melihat ke dalam</span></h3>
-<p><span lang="en">The deepest borehole reaches about 12 km. The centre of the Earth is 6,371 km down. Almost everything known about the interior comes from seismic waves, whose speed and strength depend on the rock they pass through.</span><span lang="id">Lubang bor terdalam hanya mencapai sekitar 12 km, sedangkan pusat Bumi berada pada kedalaman 6.371 km. Sebagian besar pengetahuan tentang interior Bumi diperoleh dari gelombang seismik, karena kecepatan dan kekuatannya bergantung pada batuan yang dilalui.</span></p>
-<p><span lang="en">Shear (S) waves cannot travel through liquid, which is how the liquid outer core was recognised. The same idea works in a geothermal field: fluid in fractures does not resist shearing, so rock that is full of it usually slows S waves down.</span><span lang="id">Gelombang geser (S) tidak dapat merambat dalam cairan. Dari sifat inilah inti luar yang cair dikenali. Prinsip yang sama berlaku di lapangan panas bumi. Fluida di dalam rekahan tidak menahan geseran, sehingga batuan yang jenuh fluida umumnya memperlambat gelombang S.</span></p>
-</div><div class="plate">
-<p class="try"><span lang="en">Drag the station around the globe. Where do the two waves stop arriving?</span><span lang="id">Geser stasiun mengelilingi Bumi. Di mana kedua gelombang tidak lagi tiba?</span></p>
-<svg class="grab" id="earth" viewBox="0 0 640 470" role="img" aria-label="Cross-section of the Earth with mantle, liquid outer core and solid inner core. P and S wave paths run from an earthquake to a movable station."></svg>
-<div class="ctl"><label for="e-d"><span lang="en">Distance from the earthquake</span><span lang="id">Jarak dari gempa</span><output id="e-do"></output><input type="range" id="e-d" min="10" max="180" step="1" value="75"></label></div>
-<div class="read"><div style="color:var(--ant)"><b id="e-p"></b><span lang="en">P wave</span><span lang="id">Gelombang P</span></div><div style="color:var(--anat)"><b id="e-s"></b><span lang="en">S wave</span><span lang="id">Gelombang S</span></div></div>
-<p id="e-t" aria-live="polite" style="min-height:4.6em"></p>
-</div></div>
-
-<div class="lab" id="waves"><div>
-<h3><span lang="en">Four ways the ground can move</span><span lang="id">Empat cara tanah bergerak</span></h3>
-<p><span lang="en">In every case the rock only wiggles in place. The pattern and its energy are what travel.</span><span lang="id">Pada semua jenis gelombang, batuan hanya bergetar di tempatnya. Yang merambat adalah pola getaran dan energinya.</span></p>
-<p id="wt" style="min-height:8em"></p>
-</div><div class="plate">
-<div class="seg" id="wv"><button data-v="P" aria-pressed="false">P</button><button data-v="S" aria-pressed="false">S</button><button data-v="R" aria-pressed="true">Rayleigh</button><button data-v="L" aria-pressed="false">Love</button></div>
-<canvas id="wav" role="img" aria-label="Animated block of ground deformed by the chosen wave type"></canvas></div>
-</div>
-
-<div class="lab" id="passive"><div>
-<h3><span lang="en">Passive seismology listens and waits</span><span lang="id">Seismik pasif mendengarkan</span></h3>
-<p><span lang="en">Active surveys bring their own source, such as a vibrator truck or explosives. They give sharp images and are costly on steep volcanic terrain. Passive surveys leave seismometers in the ground and use whatever arrives: earthquakes, or the continuous background called ambient noise.</span><span lang="id">Survei aktif menggunakan sumber buatan, misalnya truk vibrator atau bahan peledak. Citranya tajam, tetapi biayanya besar di medan vulkanik yang terjal. Survei pasif menempatkan seismometer dan menggunakan gelombang yang datang sendiri, yaitu gempa bumi atau getaran latar yang disebut ambient noise.</span></p>
-<p><span lang="en">Ambient noise has different makers at different periods. Between 1 and 30 seconds the ocean dominates, and that is the part ANT and ANAT mostly use.</span><span lang="id">Sumber ambient noise berbeda pada setiap rentang periode. Pada periode 1 sampai 30 detik, sumber utamanya adalah laut, dan rentang inilah yang paling banyak digunakan ANT dan ANAT.</span></p>
-</div><div class="plate"><div class="sp" id="spec"></div></div></div>
-</div></section>
-
-<section id="home-ant">
-<div class="band op" style="background:var(--antbg)"><div class="in"><h2><span lang="en">ANT asks how fast the wave arrived</span><span lang="id">ANT mengukur kecepatan rambat gelombang</span></h2>
-<p><span lang="en">Ambient Noise Tomography reads the arrival time of the surface wave between every pair of stations and turns it into a 3-D model of shear-wave velocity, Vs.</span><span lang="id">Ambient Noise Tomography membaca waktu tiba gelombang permukaan di antara setiap pasangan stasiun, lalu mengubahnya menjadi model 3D kecepatan gelombang geser, Vs.</span></p><a class="more" href="#ant"><span lang="en">Open the full ANT page</span><span lang="id">Buka halaman lengkap ANT</span></a></div></div>
-<div class="band"><div class="in">
-<h3><span lang="en">From raw noise to a virtual earthquake</span><span lang="id">Dari noise mentah menjadi gempa virtual</span></h3>
-<ol class="st" style="color:var(--ink)">
-<li><b><span lang="en">Clean each record</span><span lang="id">Persiapan rekaman</span></b><span lang="en">Remove the instrument response, trend and mean. Filter to the band of interest and drop windows that contain earthquakes.</span><span lang="id">Hilangkan respons instrumen, tren, dan nilai rata-rata. Saring pada pita frekuensi target dan buang jendela yang berisi gempa.</span></li>
-<li><b><span lang="en">Balance it</span><span lang="id">Penyeimbangan</span></b><span lang="en">Temporal normalisation stops loud moments from dominating. Spectral whitening does the same for loud frequencies.</span><span lang="id">Temporal normalization mencegah getaran sesaat yang kuat mendominasi. Spectral whitening melakukan hal yang sama untuk frekuensi yang kuat.</span></li>
-<li><b><span lang="en">Correlate and stack</span><span lang="id">Korelasi dan stacking</span></b><span lang="en">Slide one record past the other and add up the products. Repeat for weeks or months and sum. Signal grows with N, noise with √N.</span><span lang="id">Geser satu rekaman terhadap rekaman lain dan jumlahkan hasil kalinya. Ulangi selama berminggu-minggu atau berbulan-bulan, lalu jumlahkan. Sinyal tumbuh sebanding N, noise sebanding √N.</span></li>
-<li><b><span lang="en">Read the EGF</span><span lang="id">Membaca EGF</span></b><span lang="en">The result is the Empirical Green's Function. Its direct Rayleigh wave feeds ANT. Its long fading tail, the coda, feeds ANAT.</span><span lang="id">Hasilnya adalah Empirical Green's Function. Gelombang Rayleigh langsungnya digunakan untuk ANT, sedangkan ekornya yang meluruh, yaitu koda, digunakan untuk ANAT.</span></li></ol>
-<div class="split"><div>
-<p><span lang="en">In symbols, the cross-correlation of records v₁ and v₂ over a length t<sub>n</sub> is</span><span lang="id">Secara matematis, korelasi silang rekaman v₁ dan v₂ dinyatakan sebagai berikut</span></p>
-<div class="eq">C<sub>12</sub>(t) = ∫<sub>0</sub><sup>t<sub>n</sub></sup> v<sub>1</sub>(τ) v<sub>2</sub>(t + τ) dτ</div>
-</div>
-<p><span lang="en">and its time derivative approximates the Green's function between the stations, up to a scale factor. For n stations there are n(n − 1)/2 pairs, so 20 stations give 190 virtual earthquakes.</span><span lang="id">dengan t adalah selisih waktu dan t<sub>n</sub> adalah panjang data. Turunannya terhadap waktu mendekati fungsi Green di antara kedua stasiun, dengan suatu faktor skala. Untuk n stasiun terdapat n(n − 1)/2 pasangan, sehingga 20 stasiun menghasilkan 190 gempa virtual.</span></p>
-</div>
-
-<div class="lab"><div>
-<h3><span lang="en">Long waves reach deeper</span><span lang="id">Gelombang panjang menembus lebih dalam</span></h3>
-<p><span lang="en">A Rayleigh wave fades with depth over a distance set by its wavelength. Rock is usually stiffer below, so long periods travel faster. This is dispersion, and it lets a measurement at the surface carry information about depth.</span><span lang="id">Gerakan gelombang Rayleigh berkurang terhadap kedalaman, dan jangkauannya ditentukan oleh panjang gelombang. Batuan umumnya lebih kaku di bagian dalam, sehingga periode panjang merambat lebih cepat. Sifat ini disebut dispersi, dan melalui dispersi pengukuran di permukaan membawa informasi kedalaman.</span></p>
-<p><span lang="en">Frequency-time analysis (FTAN) filters the EGF one narrow band at a time and finds when each band peaks. Group velocity is distance divided by that time, U = Δ / t.</span><span lang="id">Frequency-Time Analysis (FTAN) menyaring EGF pada pita sempit satu per satu dan mencari waktu puncaknya. Kecepatan grup diperoleh dari jarak dibagi waktu tersebut, U = Δ / t.</span></p>
-</div><div class="plate"><div class="two">
-<div><canvas id="ft" role="img" aria-label="FTAN image of the hero stack: energy by period and group velocity, with the true curve"></canvas><p class="note"><span lang="en">FTAN image of the stack you are building at the top of the page. The solid line is the true curve. Shaded periods break the 3λ rule for the distance you chose there.</span><span lang="id">Citra FTAN dari hasil stacking di bagian atas halaman. Garis tebal adalah kurva yang benar. Periode yang diarsir tidak memenuhi syarat 3λ untuk jarak yang dipilih di sana.</span></p></div>
-<div><canvas id="dp" role="img" aria-label="Depth sensitivity for the chosen period"></canvas><p class="note"><span lang="en">Simplified sensitivity with depth, peaking at λ/3. Real kernels are computed from a velocity model, for example with disba.</span><span lang="id">Sensitivitas kedalaman yang disederhanakan, dengan puncak pada λ/3. Kernel sebenarnya dihitung dari model kecepatan, misalnya dengan disba.</span></p></div>
-</div>
-<div class="ctl"><label for="d-t"><span lang="en">Period T</span><span lang="id">Periode T</span><output id="d-to"></output><input type="range" id="d-t" min="2" max="10" step=".25" value="4"></label></div>
-<div class="read"><div><b id="d-l"></b><span lang="en">wavelength</span><span lang="id">panjang gelombang</span></div><div><b id="d-z"></b><span lang="en">rough depth, λ/3 to λ/2</span><span lang="id">perkiraan kedalaman, λ/3 sampai λ/2</span></div><div><b id="d-m"></b><span lang="en">station spacing needed, 3λ</span><span lang="id">jarak stasiun minimum, 3λ</span></div></div>
-</div></div>
-
-<div class="lab"><div>
-<h3><span lang="en">Crossing paths make a map</span><span lang="id">Lintasan yang berpotongan membentuk peta</span></h3>
-<p><span lang="en">One pair gives only the average speed along its path. Many crossing paths can be solved together, much like a CT scan. The travel time between stations i and j is the integral of slowness along the path L:</span><span lang="id">Satu pasangan stasiun hanya memberikan kecepatan rata-rata di sepanjang lintasannya. Banyak lintasan yang saling berpotongan dapat diselesaikan bersama, mirip dengan CT scan. Secara matematis, waktu tempuh antara stasiun i dan j dinyatakan sebagai berikut</span></p>
-<div class="eq">t<sub>ij</sub>(T) = ∫<sub>L</sub> ds / U(x, y, T)</div>
-<p><span lang="en">Switch to a checkerboard to test resolution. If the pattern does not come back, structures of that size must not be interpreted.</span><span lang="id">dengan L adalah lintasan gelombang dan U adalah kecepatan grup. Pilih checkerboard untuk menguji resolusi. Jika polanya tidak kembali, struktur seukuran itu tidak boleh diinterpretasikan.</span></p>
-</div><div class="plate"><div class="trio"><figure><canvas id="a1"></canvas><figcaption><span lang="en">True map</span><span lang="id">Peta yang benar</span></figcaption></figure><figure><canvas id="a2"></canvas><figcaption><span lang="en">Station paths</span><span lang="id">Lintasan antarstasiun</span></figcaption></figure><figure><canvas id="a3"></canvas><figcaption><span lang="en">Recovered by inversion</span><span lang="id">Hasil inversi</span></figcaption></figure></div>
-<div class="seg" id="a-k"><button data-v="field" aria-pressed="true"><span lang="en">Two anomalies</span><span lang="id">Dua anomali</span></button><button data-v="10" aria-pressed="false">Checkerboard 10 km</button><button data-v="5" aria-pressed="false">5 km</button></div>
-<div class="ctl"><label for="a-n"><span lang="en">Stations</span><span lang="id">Jumlah stasiun</span><output id="a-no"></output><input type="range" id="a-n" min="5" max="30" value="16"></label>
-<label for="a-s"><span lang="en">Smoothing</span><span lang="id">Smoothing</span><output id="a-so"></output><input type="range" id="a-s" min="-1" max=".5" step=".1" value="-.5"></label></div>
-<div class="read"><div><b id="a-p"></b><span lang="en">paths used</span><span lang="id">lintasan digunakan</span></div><div><b id="a-c"></b><span lang="en">match with the true map (1 is perfect)</span><span lang="id">kecocokan dengan peta benar (1 berarti sempurna)</span></div></div>
-<p class="note"><span lang="en">Red is slow, blue is fast. 40 × 40 km synthetic area, straight rays, small timing errors added. Research codes such as FMST trace curved rays and iterate.</span><span lang="id">Merah berarti lambat, biru berarti cepat. Area sintetis 40 × 40 km, lintasan lurus, dengan galat waktu kecil. Program penelitian seperti FMST menghitung lintasan melengkung dan bekerja secara iteratif.</span></p></div></div>
-<div class="split end">
-<p><span lang="en">Maps at many periods are then read point by point. Each grid point has its own dispersion curve, which is inverted into a 1-D Vs profile, and all the profiles together form the 3-D model. Rayleigh dispersion responds mainly to Vs, then to layer thickness, and much less to Vp and density (Xia et al., 1999).</span><span lang="id">Peta pada berbagai periode kemudian dibaca titik demi titik. Setiap titik grid memiliki kurva dispersi sendiri yang diinversi menjadi profil Vs 1D, lalu seluruh profil digabungkan menjadi model 3D. Dispersi Rayleigh paling dipengaruhi oleh Vs, kemudian ketebalan lapisan, sedangkan pengaruh Vp dan densitas jauh lebih kecil (Xia dkk., 1999).</span></p>
-<a class="more" href="#ant-depth"><span lang="en">Build a Vs profile yourself</span><span lang="id">Susun sendiri profil Vs</span></a>
-</div>
-</div></div></section>
-
-<section id="home-anat">
-<div class="band op" style="background:var(--anatbg)"><div class="in"><h2><span lang="en">ANAT asks how quickly the wave died away</span><span lang="id">ANAT mengukur peluruhan energi gelombang</span></h2>
-<p><span lang="en">Ambient Noise Attenuation Tomography uses the same EGFs and measures how fast the coda loses energy. The result is a map of 1/Qc. A high value means the rock absorbs a lot.</span><span lang="id">Ambient Noise Attenuation Tomography menggunakan EGF yang sama dan mengukur seberapa cepat energi koda berkurang. Hasilnya adalah peta 1/Qc. Nilai yang tinggi berarti batuan banyak menyerap energi.</span></p><a class="more" href="#anat"><span lang="en">Open the full ANAT page</span><span lang="id">Buka halaman lengkap ANAT</span></a></div></div>
-<div class="band"><div class="in">
-<h3><span lang="en">Three reasons a wave gets weaker</span><span lang="id">Tiga penyebab gelombang melemah</span></h3>
-<div class="los">
-<div><svg viewBox="0 0 240 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="none" stroke="var(--ink)"><path d="M10 45a14 14 0 0 1 0 20" stroke-width="9"/><path d="M50 27a46 46 0 0 1 0 56" stroke-width="5"/><path d="M95 12a80 80 0 0 1 0 86" stroke-width="2.5"/><path d="M145 0a112 112 0 0 1 0 110" stroke-width="1"/></g></svg><b><span lang="en">Spreading</span><span lang="id">Geometrical spreading</span></b><p><span lang="en">The same energy covers a longer wavefront. Nothing is lost.</span><span lang="id">Energi yang sama tersebar pada muka gelombang yang makin panjang. Tidak ada energi yang hilang.</span></p></div>
-<div><svg viewBox="0 0 240 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="3"><path d="M0 55H70L110 20L160 40L200 5M70 55L95 95L150 80L190 105M110 20L85 2M150 80L170 55H235"/></g><g fill="var(--ink)"><circle cx="70" cy="55" r="8"/><circle cx="110" cy="20" r="8"/><circle cx="150" cy="80" r="8"/><circle cx="95" cy="95" r="6"/><circle cx="160" cy="40" r="6"/></g></svg><b><span lang="en">Scattering</span><span lang="id">Hamburan (scattering)</span></b><p><span lang="en">Cracks and contrasts send energy in other directions. It arrives late and builds the coda.</span><span lang="id">Rekahan dan kontras batuan membelokkan energi ke arah lain. Energi itu tiba terlambat dan membentuk koda.</span></p></div>
-<div><svg viewBox="0 0 240 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path fill="none" stroke="var(--anat)" stroke-width="4" d="M0 55C10 -15 20 -15 30 55S50 118 60 55S80 8 90 55S110 95 120 55S140 28 150 55S170 74 180 55S200 45 210 55H240"/></svg><b><span lang="en">Intrinsic attenuation</span><span lang="id">Atenuasi intrinsik</span></b><p><span lang="en">Friction and moving pore fluid turn wave energy into heat. This is the part that responds to fluids, and the part ANAT wants.</span><span lang="id">Gesekan dan gerak fluida pori mengubah energi gelombang menjadi panas. Bagian ini peka terhadap fluida, dan inilah target ANAT.</span></p></div></div>
-
-<div class="lab"><div>
-<h3><span lang="en">Measure Qc from the coda</span><span lang="id">Mengukur Qc dari koda</span></h3>
-<p><span lang="en">Aki and Chouet (1975) described the energy of the coda at frequency f as</span><span lang="id">Secara matematis, energi koda pada frekuensi f (Aki &amp; Chouet, 1975) dinyatakan sebagai berikut</span></p>
-<div class="eq">E(f, t) = S(f) t<sup> −α</sup> e<sup> −2πft / Qc</sup></div>
-<p><span lang="en">Multiply by t<sup>α</sup>, take the logarithm, and the coda becomes a straight line with slope −2πf/Qc. The window must start after the direct wave and end before the noise floor.</span><span lang="id">dengan S(f) adalah faktor sumber dan lokasi, α adalah eksponen spreading, dan Qc adalah faktor kualitas koda. Setelah dikalikan t<sup>α</sup> dan diambil logaritmanya, koda menjadi garis lurus dengan kemiringan −2πf/Qc. Jendela harus dimulai setelah gelombang langsung dan berakhir sebelum batas noise.</span></p>
-</div><div class="plate"><canvas id="co" role="img" aria-label="Synthetic EGF with coda window, its log energy with fitted line, and Qc against window length"></canvas>
-<div class="ctl">
-<label for="c-q"><span lang="en">True Qc of the rock</span><span lang="id">Qc batuan sebenarnya</span><output id="c-qo"></output><input type="range" id="c-q" min="10" max="120" step="5" value="40"></label>
-<label for="c-f"><span lang="en">Frequency</span><span lang="id">Frekuensi</span><output id="c-fo"></output><input type="range" id="c-f" min=".3" max="1.5" step=".1" value=".5"></label>
-<label for="c-w"><span lang="en">Window start, tw</span><span lang="id">Awal jendela, tw</span><output id="c-wo"></output><input type="range" id="c-w" min="8" max="80" step="1" value="22"></label>
-<label for="c-l"><span lang="en">Window length, Lw</span><span lang="id">Panjang jendela, Lw</span><output id="c-lo"></output><input type="range" id="c-l" min="8" max="90" step="1" value="30"></label></div>
-<div class="seg" id="c-a"><button data-v="1" aria-pressed="false">α = 1</button><button data-v="1.5" aria-pressed="false">α = 1.5</button><button data-v="2" aria-pressed="true">α = 2</button></div>
-<div class="read"><div style="color:var(--anat)"><b id="c-m"></b><span lang="en">measured Qc</span><span lang="id">Qc terukur</span></div><div><b id="c-i"></b><span lang="en">measured 1/Qc, the mapped value</span><span lang="id">1/Qc terukur, nilai yang dipetakan</span></div><div><b id="c-e"></b><span lang="en">difference from the truth</span><span lang="id">selisih dari nilai benar</span></div></div>
-<p class="note"><span lang="en">Bottom plot: Qc against window length for your chosen start. Published ANAT work keeps the value only where this curve is flat (lapse-time dependence method). Stretch the window into the noise floor to see it fail. The synthetic coda was built with α = 2.</span><span lang="id">Grafik bawah: Qc terhadap panjang jendela untuk awal jendela yang dipilih. Penelitian ANAT hanya mengambil nilai pada bagian kurva yang datar (metode lapse-time dependence). Perpanjang jendela sampai batas noise untuk melihat kegagalannya. Koda sintetis ini dibuat dengan α = 2.</span></p></div></div>
-
-<div class="lab"><div>
-<h3><span lang="en">Coda samples a cloud, so ANAT maps with a kernel</span><span lang="id">Koda mencakup area, sehingga ANAT menggunakan kernel</span></h3>
-<p><span lang="en">Coda waves have wandered around the stations before arriving. Each measurement is therefore a weighted average over an area. The kernel used in the La Palma and Lusi studies (Del Pezzo &amp; Ibáñez, 2020) puts weight around the midpoint and around both stations, and it widens with distance D.</span><span lang="id">Gelombang koda telah menyebar di sekitar stasiun sebelum tiba. Setiap pengukuran merupakan rata-rata berbobot pada suatu area. Kernel yang digunakan pada studi La Palma dan Lusi (Del Pezzo &amp; Ibáñez, 2020) memberi bobot di sekitar titik tengah dan di sekitar kedua stasiun, dan melebar terhadap jarak D.</span></p>
-<div class="eq">Qc<sup>−1</sup>(s<sub>i</sub>, s<sub>j</sub>) = ∬ K Qc<sup>−1</sup>(x, y) dx dy / ∬ K dx dy</div>
-<p><span lang="en">The map comes from damped least squares, m = (GᵀG + ε²I)⁻¹Gᵀd. Compare the 5 km checkerboard here with the ANT version above: a cloud cannot draw edges as fine as a line can.</span><span lang="id">dengan K adalah kernel sensitivitas. Peta diperoleh melalui damped least squares, m = (GᵀG + ε²I)⁻¹Gᵀd. Bandingkan checkerboard 5 km di sini dengan versi ANT di atas. Kernel yang lebar tidak dapat menggambarkan batas sehalus lintasan garis.</span></p>
-</div><div class="plate"><div class="trio"><figure><canvas id="k1"></canvas><figcaption><span lang="en">True 1/Qc</span><span lang="id">1/Qc yang benar</span></figcaption></figure><figure><canvas id="k2"></canvas><figcaption><span lang="en">Kernel of one pair, δ = 0.2</span><span lang="id">Kernel satu pasangan, δ = 0,2</span></figcaption></figure><figure><canvas id="k3"></canvas><figcaption><span lang="en">Recovered by inversion</span><span lang="id">Hasil inversi</span></figcaption></figure></div>
-<div class="seg" id="k-k"><button data-v="field" aria-pressed="true"><span lang="en">Two anomalies</span><span lang="id">Dua anomali</span></button><button data-v="10" aria-pressed="false">Checkerboard 10 km</button><button data-v="5" aria-pressed="false">5 km</button></div>
-<div class="ctl"><label for="k-n"><span lang="en">Stations</span><span lang="id">Jumlah stasiun</span><output id="k-no"></output><input type="range" id="k-n" min="5" max="30" value="16"></label>
-<label for="k-p"><span lang="en">Show kernel of pair</span><span lang="id">Tampilkan kernel pasangan</span><output id="k-po"></output><input type="range" id="k-p" min="0" max="99" value="30"></label></div>
-<div class="read"><div><b id="k-c"></b><span lang="en">pairs used</span><span lang="id">pasangan digunakan</span></div><div><b id="k-r"></b><span lang="en">match with the true map (1 is perfect)</span><span lang="id">kecocokan dengan peta benar (1 berarti sempurna)</span></div></div>
-<p class="note"><span lang="en">Stronger colour means stronger attenuation. Synthetic, 40 × 40 km, with small measurement errors.</span><span lang="id">Warna yang lebih kuat berarti atenuasi lebih tinggi. Data sintetis, 40 × 40 km, dengan galat pengukuran kecil.</span></p></div></div>
-<div class="split end"><div>
-<h3><span lang="en">Why ANAT needs ANT first</span><span lang="id">Mengapa ANAT memerlukan ANT terlebih dahulu</span></h3>
-<p><span lang="en">Maps of 1/Qc at several frequencies still need a depth. Each frequency averages the rock with a Rayleigh depth kernel K<sub>f</sub>(z), and that kernel can only be computed from a Vs model. ANT supplies it.</span><span lang="id">Peta 1/Qc pada beberapa frekuensi masih memerlukan informasi kedalaman. Setiap frekuensi merupakan rata-rata batuan dengan bobot kernel kedalaman Rayleigh K<sub>f</sub>(z), dan kernel ini hanya dapat dihitung dari model Vs. Model tersebut diperoleh dari ANT.</span></p>
-<div class="eq">Qc<sup>−1</sup>(f) = ∫ |K<sub>f</sub>(z)| Qc<sup>−1</sup>(z) dz / ∫ |K<sub>f</sub>(z)| dz</div>
-</div>
-<a class="more" href="#anat-coda"><span lang="en">Go deeper: solve a mystery rock</span><span lang="id">Lebih dalam: tebak Qc batuan</span></a>
-</div>
-<div class="scroll chart"><svg id="flow" viewBox="0 0 760 640" style="" role="img" aria-label="Flowchart: shared processing gives the EGF, ANT gives a 3-D Vs model, ANAT uses it to give a 3-D attenuation model, both go through resolution tests to joint interpretation"></svg></div>
-</div></div></section>
-
+</main>
+<main id="p-field" tabindex="-1">
+<section class="band poster" id="field-top"><div class="in"><div class="head">
+<h1><span lang="en">What the methods found in the field</span><span lang="id">Hasil penerapan metode di lapangan</span></h1>
+<p class="lead"><span lang="en">How to read velocity and attenuation together, twelve published studies, the limits to state in a report, and every source used on this site.</span><span lang="id">Cara membaca kecepatan dan atenuasi bersama, dua belas studi terbitan, batasan yang perlu ditulis dalam laporan, dan semua sumber yang digunakan di situs ini.</span></p></div></div></section>
+<nav class="rail" aria-label="Field studies"><div class="in"><a href="#read"><span lang="en">Interpretation</span><span lang="id">Interpretasi</span></a><a href="#cases"><span lang="en">Twelve studies</span><span lang="id">Dua belas studi</span></a><a href="#limits"><span lang="en">Limits</span><span lang="id">Batasan</span></a><a href="#sources"><span lang="en">Terms and sources</span><span lang="id">Istilah dan sumber</span></a></div></nav>
 <section class="band" id="read"><div class="in">
 <div class="lab"><div>
 <h2><span lang="en">Reading the two models together</span><span lang="id">Interpretasi gabungan kedua model</span></h2>
@@ -219,11 +122,11 @@
 <div id="cs"></div>
 </div></section>
 
-<section class="band" id="limits"><div class="in">
+<section class="band poster" id="limits"><div class="in">
 <div class="lab">
 <h2><span lang="en">Where to be careful</span><span lang="id">Hal yang perlu diperhatikan</span></h2>
 <ol class="rows">
-<li><b><span lang="en">Uneven noise</span><span lang="id">Noise tidak merata</span></b><span lang="en">Travel times survive one-sided noise fairly well. Amplitudes are far more sensitive, as the first simulation shows.</span><span lang="id">Waktu tempuh relatif tahan terhadap noise yang datang dari satu sisi. Amplitudo jauh lebih peka, seperti terlihat pada simulasi pertama.</span></li>
+<li><b><span lang="en">Uneven noise</span><span lang="id">Noise tidak merata</span></b><span lang="en">Travel times survive one-sided noise fairly well. Amplitudes are far more sensitive, as lesson 8 on the home page shows.</span><span lang="id">Waktu tempuh relatif tahan terhadap noise yang datang dari satu sisi. Amplitudo jauh lebih peka, seperti terlihat pada pelajaran 8 di beranda.</span></li>
 <li><b><span lang="en">One-bit normalisation</span><span lang="id">Normalisasi one-bit</span></b><span lang="en">The ANAT studies here used it, citing theory that relative decay is kept when sources are even. Zhou et al. (2020) advise against per-trace normalisation for attenuation. Test both.</span><span lang="id">Studi ANAT di halaman ini menggunakannya, dengan dasar teori bahwa peluruhan relatif terjaga jika sumber merata. Zhou dkk. (2020) tidak menyarankan normalisasi terpisah pada tiap rekaman untuk pengukuran atenuasi. Sebaiknya keduanya diuji.</span></li>
 <li><b><span lang="en">Is Qc really intrinsic?</span><span lang="id">Apakah Qc benar intrinsik?</span></b><span lang="en">Setting Qc equal to Qi relies on late, diffuse coda. Studies support it by showing that 1/Qc has no trend with station distance. It remains an assumption to state openly.</span><span lang="id">Anggapan Qc sama dengan Qi bergantung pada koda akhir yang difusif. Penelitian mendukungnya dengan menunjukkan bahwa 1/Qc tidak berkorelasi dengan jarak antarstasiun. Anggapan ini tetap harus dinyatakan secara terbuka.</span></li>
 <li><b><span lang="en">Limited depth</span><span lang="id">Kedalaman terbatas</span></b><span lang="en">Network size limits usable wavelength, and wavelength limits depth. The local ANAT models resolve roughly the top 2 to 4 km. A blank area below that is missing information.</span><span lang="id">Ukuran jaringan membatasi panjang gelombang, dan panjang gelombang membatasi kedalaman. Model ANAT lokal beresolusi baik sampai sekitar 2 sampai 4 km. Area tanpa anomali di bawahnya berarti informasinya tidak tersedia.</span></li>
@@ -243,7 +146,7 @@
 <main id="p-ant" tabindex="-1"></main>
 <main id="p-anat" tabindex="-1"></main>
 <footer class="band"><div class="in">
-<div><b><span lang="en">Pages</span><span lang="id">Halaman</span></b><a href="#home"><span lang="en">Home</span><span lang="id">Beranda</span></a><a href="#ant">ANT</a><a href="#anat">ANAT</a></div>
+<div><b><span lang="en">Pages</span><span lang="id">Halaman</span></b><a href="#home"><span lang="en">Home</span><span lang="id">Beranda</span></a><a href="#ant">ANT</a><a href="#anat">ANAT</a><a href="#field"><span lang="en">Field studies</span><span lang="id">Studi lapangan</span></a></div>
 <div><b><span lang="en">Reference</span><span lang="id">Rujukan</span></b><a href="#cases"><span lang="en">Field studies</span><span lang="id">Studi lapangan</span></a><a href="#limits"><span lang="en">Limits</span><span lang="id">Batasan</span></a><a href="#sources"><span lang="en">Terms and sources</span><span lang="id">Istilah dan sumber</span></a></div>
 <div><b><span lang="en">Feedback</span><span lang="id">Masukan</span></b><a href="#contact"><span lang="en">Report a mistake or suggest a topic</span><span lang="id">Laporkan kesalahan atau usulkan topik</span></a></div>
 <div><b><span lang="en">About the data</span><span lang="id">Tentang data</span></b><span lang="en">Every simulation is synthetic and runs in your browser. No page shows real field data.</span><span lang="id">Seluruh simulasi bersifat sintetis dan dihitung di <i>browser</i>. Tidak ada halaman yang menampilkan data lapangan.</span></div>
@@ -251,6 +154,7 @@
 <script src="js/phys.js"></script>
 <script src="js/core.js"></script>
 <script src="js/home.js"></script>
+<script src="js/field.js"></script>
 <script src="js/ant.js"></script>
 <script src="js/anat.js"></script>
 <script>route(true);setLang(lang)</script>

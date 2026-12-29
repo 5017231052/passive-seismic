@@ -6,7 +6,8 @@ const L=(e,i)=>lang==='id'?i:e,num=(v,d=0)=>v.toLocaleString(lang==='id'?'id-ID'
 const EN=/\b(noise floor|temporal flattening|lapse time|misfit|slider|ambient noise(?: (?:attenuation )?tomography)?|noise|di-stack|stacking|stack|spectral whitening|whitening|temporal normalization|one-bit|running absolute mean|running mean|clay cap|checkerboard|damped least squares|lapse-time dependence|lapse-time|smoothing|damping|geometrical spreading|spreading|scattering|empirical green(?:'|&#39;)s function|frequency-time analysis|broadband|browser|squirt flow|fast marching|neighbourhood algorithm|transdimensional|causal|acausal|envelope|noise floor|mean free path|spectral width|sliding window|lag|picking|ridge|coda window|ring|trade-off)\b/gi;
 const ital=h=>h.replace(EN,'<i>$1</i>'),LH=(e,i)=>lang==='id'?ital(i):e;
 const T=(e,i)=>`<span lang="en">${e}</span><span lang="id">${ital(i)}</span>`;
-// markup builders for the method pages
+document.querySelectorAll('main span[lang=id]').forEach(e=>{if(!e.querySelector('i'))e.innerHTML=ital(e.innerHTML)});
+// markup builders for the pages
 const sl=(id,e,i,a,b,s,v)=>`<label for="${id}">${T(e,i)}<output id="${id}o"></output><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
 const sg=(id,o,on)=>`<div class="seg" id="${id}">${o.map(([v,e,i])=>`<button data-v="${v}" aria-pressed="${v===on}">${T(e,i??e)}</button>`).join('')}</div>`;
 const rd=o=>`<div class="read">${o.map(([id,e,i,c])=>`<div${c?` style="color:var(--${c})"`:''}><b id="${id}"></b>${T(e,i??e)}</div>`).join('')}</div>`;
@@ -15,7 +16,7 @@ const cv=(id,h,e,cls='')=>`<canvas id="${id}" class="${cls}" role="img" aria-lab
 const sec=(id,h,text,lab)=>{let t='';text=text.replace(/<p class="try">.*?<\/p>/s,m=>(t=m,''));return`<section class="band" id="${id}"><div class="in"><div class="lab"><div><h2>${T(...h)}</h2>${text}</div><div class="plate">${t}${lab}</div></div></div></section>`};
 const P=(e,i,c='')=>`<p${c?` class="${c}"`:''}>${T(e,i)}</p>`,EQ=h=>`<div class="eq">${h}</div>`;
 
-const PAGES={home:[],ant:[],anat:[]},START={},begun={};let cur='home';
+const PAGES={home:[],ant:[],anat:[],field:[]},START={},begun={};let cur='home';
 const onDraw=(p,...f)=>PAGES[p].push(...f),redraw=()=>{theme();if(begun[cur])PAGES[cur].forEach(f=>f())};
 // theme colours resolved for canvas
 const probe=document.body.appendChild(document.createElement('i'));probe.hidden=true;let K={};
@@ -32,7 +33,34 @@ const tri=(x,a,b,r,c,o)=>{x.beginPath();x.moveTo(a-r,b-r*.8);x.lineTo(a+r,b-r*.8
 const dash=(x,p,c,w)=>{x.setLineDash([6,5]);line(x,p,c,w);x.setLineDash([])};
 const press=(id,v)=>$(id).querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===String(v)));
 const seg=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(id,b.dataset.v);f(b.dataset.v)});
-const slide=(ids,f)=>ids.forEach(i=>$(i).addEventListener('input',f)),val=i=>+$(i).value,set=(i,t)=>{$(i).textContent=t},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- motion ---------- */
+// one-off movement from 0 to 1. A new tween with the same key replaces the old one
+const tw={},tween=(k,ms,f)=>{if(still){f(1);return}const me=tw[k]={},t0=performance.now(),go=t=>{if(tw[k]!==me)return;const p=clamp((t-t0)/ms,0,1);f(1-(1-p)**3);if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+// sliders: the lab follows the thumb smoothly, so val() returns the value on its way there
+const shown={},was={},subs={},chasing={},val=i=>shown[i]??+$(i).value;
+const slide=(ids,f)=>ids.forEach(i=>{if(subs[i]){subs[i].push(f);return}subs[i]=[f];$(i).addEventListener('input',()=>chase(i))});
+const settle=(ids,f)=>ids.forEach(i=>$(i).addEventListener('change',()=>{delete shown[i];delete chasing[i];f()}));
+function chase(i){const e=$(i),all=()=>subs[i].forEach(f=>f());if(still||was[i]===undefined||subs[i].slow>2){all();return}if(chasing[i])return;const me=chasing[i]={},a=+e.min,st=+e.step||1;let x=was[i],q;
+  const go=()=>{if(chasing[i]!==me)return;const t=+e.value;x+=(t-x)*.26;const end=Math.abs(t-x)<st*.5,v=end?t:a+Math.round((x-a)/st)*st;if(end){delete shown[i];delete chasing[i];was[i]=t}else shown[i]=v;
+    if(v!==q){q=v;const c=performance.now();all();subs[i].slow=performance.now()-c>28?(subs[i].slow||0)+1:0;if(subs[i].slow>2&&!end){delete shown[i];delete chasing[i];all();return}}if(!end)requestAnimationFrame(go)};go()}
+const grabbed=e=>{const i=e.target.id;if(e.target.type==='range'){delete tw[i];if(!chasing[i])was[i]=+e.target.value}};addEventListener('pointerdown',grabbed,true);addEventListener('keydown',grabbed,true);
+// a lab moves its own sliders: glide({id:target},draw)
+const glide=(o,f,ms=650)=>{const a=Object.entries(o).map(([i,v])=>[$(i),+$(i).value,v]);tween(Object.keys(o)[0],ms,p=>{a.forEach(([e,x,v])=>e.value=x+(v-x)*p);f()})};
+// the slider being moved is a plucked string: the filled part shakes and rings out
+const strings=new Map();addEventListener('input',e=>{const r=e.target;if(still||r.type!=='range')return;let s=strings.get(r);if(!s){const c=document.createElement('canvas');c.className='string';r.before(c);r.classList.add('pl');strings.set(r,s={c,A:0,t:0,v:was[r.id]??+r.value})}
+  s.A=Math.min(13,s.A+2+90*Math.abs(r.value-s.v)/(r.max-r.min));s.v=+r.value});
+function ring(d){for(const[r,s]of strings){s.A*=Math.exp(-d*3.4);s.t+=d;const w=r.clientWidth,q=Math.min(devicePixelRatio||1,2),c=s.c;if(s.A<.35||!w){c.remove();r.classList.remove('pl');strings.delete(r);continue}
+  c.width=w*q;c.height=40*q;c.style.cssText=`width:${w}px;left:${r.offsetLeft}px;top:${r.offsetTop}px`;const x=c.getContext('2d'),f=(r.value-r.min)/(r.max-r.min),e=10+(w-20)*f;r.style.setProperty('--v',f);r.seen=r.value;x.scale(q,q);x.beginPath();
+  for(let i=0;i<=e;i+=1.5)x.lineTo(i,20+s.A*Math.sin(Math.PI*i/e)*Math.sin(i*.16-s.t*26)*(.6+.4*Math.sin(i*.043+s.t*9)));x.strokeStyle=getComputedStyle(r).color;x.lineWidth=3;x.lineJoin='round';x.stroke()}}
+// every press is a small source: rings run out from the pointer
+addEventListener('pointerdown',e=>{if(still||!e.target.closest('button,a,summary,canvas[role],svg[role],input[type=range]'))return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),900)});
+// a button that changes a picture: a scan line sweeps the old one away, maps fade into each other. OWN canvases bring their own movement
+const OWN=new Set(['cc','f1','s1','s2']),tiny=c=>{const o=document.createElement('canvas');o.width=o.height=40;const x=o.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,40,40);return x.getImageData(0,0,40,40).data};
+addEventListener('click',e=>{const b=e.target.closest('.seg button');if(still||!b)return;const box=b.closest('.plate,.stage,.poster');if(!box)return;
+  for(const c of box.querySelectorAll('canvas[role]')){if(!c.width||OWN.has(c.id)||anims.some(a=>a[0]===c.id))continue;const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);
+    requestAnimationFrame(()=>{const A=tiny(o),B=tiny(c);let d=0;for(let i=0;i<A.length;i++)d+=Math.abs(A[i]-B[i]);if(d<400||c.width!==o.width)return;let g=c.parentElement;while(g&&/^(transparent|rgba\(0, 0, 0, 0\))$/.test(getComputedStyle(g).backgroundColor))g=g.parentElement;
+      const w=document.createElement('div');w.className='old'+(Math.abs(c.clientWidth-c.clientHeight)<4?' fade':'');w.style.cssText=`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.clientWidth}px;height:${c.clientHeight}px`;o.style.background=g?getComputedStyle(g).backgroundColor:'';w.append(o,document.createElement('i'));c.after(w);setTimeout(()=>w.remove(),720)})}},true);
+const set=(i,t)=>{$(i).textContent=t},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Pointer dragging. hit(x,y,w,h) returns false where the page should scroll instead. key(dx,dy) handles arrow keys.
 function drag(id,{hit,move,up,key}){const c=$(id);let on=false;const pos=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top,b.width,b.height]},ok=e=>!hit||hit(...pos(e))!==false;
   c.addEventListener('touchstart',e=>{if(ok(e.touches[0]))e.preventDefault()},{passive:false});
@@ -51,14 +79,14 @@ const seen={},anims=[];const io=new IntersectionObserver(es=>es.forEach(e=>seen[
 const anim=(id,f)=>{io.observe($(id));anims.push([id,f])};let clock=2.2,last=0,frame=0;
 // slider track fill, also when a lab moves the slider itself
 const fillRanges=()=>{for(const r of document.querySelectorAll('#p-'+cur+' input[type=range]'))if(r.seen!==r.value){r.seen=r.value;r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min))}};
-requestAnimationFrame(function tick(t){if(frame%4===0)fillRanges();const d=Math.min(.05,(t-last)/1000);last=t;clock+=d;frame++;for(const[id,f]of anims)if(seen[id])f(d);requestAnimationFrame(tick)});
+requestAnimationFrame(function tick(t){if(frame%4===0)fillRanges();if(frame%20===0)rail();const d=Math.min(.05,(t-last)/1000);last=t;clock+=d;frame++;ring(d);for(const[id,f]of anims)if(seen[id])f(d);requestAnimationFrame(tick)});
 // long work in slices so that the page keeps responding
 const slices=(step,done)=>{const go=()=>{const t=performance.now();let more=true;while(more&&performance.now()-t<14)more=step();more?setTimeout(go,0):done?.()};setTimeout(go,0)};
 
 /* ---------- pages ---------- */
-const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':'home',keep={};let clicked=false;
+const pageOf=h=>/^ant(-|$)/.test(h)?'ant':/^anat(-|$)/.test(h)?'anat':/^(field|read|cases|limits|sources|contact)$/.test(h)?'field':'home',keep={};let clicked=false;
 function begin(p){if(!begun[p]){begun[p]=1;START[p]?.()}}
-function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',ant:'antbg',anat:'anatbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
+function route(first){const h=location.hash.slice(1),p=pageOf(h),was=cur,y=scrollY;if(!first&&p!==was){keep[was]=lastY;const c=$('curtain');c.style.background=`var(--${{home:'mark',ant:'antbg',anat:'anatbg',field:'fieldbg'}[p]})`;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
   cur=p;root.dataset.page=p;theme();begin(p);redraw();rail();const el=h&&h!==p&&h!=='home'&&$(h);
   if(el&&(clicked||first||p===was||keep[p]===undefined))el.scrollIntoView();else if(p!==was||clicked)scrollTo(0,clicked||first?0:keep[p]||0);
   if(!first&&p!==was)$('p-'+p).focus({preventScroll:true});clicked=false}
@@ -98,5 +126,5 @@ function paintLab(host,mode){const p=mode==='ray'?'pa':'pq',ray=mode==='ray',col
   const all=()=>{one();LC=null;curve()};seg(p+'b',v=>b=+v);
   drag(p+'1',{move(x,y,w){const S=GD*GN/w,r=val(p+'r'),cx=x*S,cy=y*S;for(let i=0;i<N;i++){const d=Math.hypot((i%GN+.5)*GD-cx,(Math.floor(i/GN)+.5)*GD-cy);if(d<=Math.max(r,1.05))t[i]=b}one()},up:all});
   drag(p+'l',{move(x,y){const i=nearest(curve.pt,x,y,1e4);if(i!==ie){ie=i;one();curve()}},key(a,c){ie=clamp(ie+(a||c),0,EPS.length-1);one();curve()}});
-  slide([p+'n',p+'x'],()=>one());slide([p+'r',p+'s'],()=>one());for(const i of[p+'n',p+'x'])$(i).addEventListener('change',all);
+  slide([p+'n',p+'x'],()=>one());slide([p+'r',p+'s'],()=>one());settle([p+'n',p+'x'],all);
   $(p+'k').onclick=()=>{t=truth(val(p+'s'));all()};$(p+'c').onclick=()=>{t=new Float64Array(N);all()};return all}

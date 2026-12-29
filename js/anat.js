@@ -9,7 +9,14 @@ ${P('Tap the rock to release energy. Cracks scatter it, the dark zone absorbs it
 <div class="seg"><button class="go" id="b-go">${T('Fire again','Tembakkan lagi')}</button><button class="go on" id="b-z" aria-pressed="true">${T('Fluid zone','Zona fluida')}</button></div>
 <div class="read"><div><b id="b-t"></b>${T('since the shot','sejak tembakan')}</div><div><b id="b-h"></b>${T('for the late echo to halve','waktu paruh gema akhir')}</div><div><b id="b-p"></b>${T('previous shot','tembakan sebelumnya')}</div></div>
 </div><div><canvas id="b1" class="grab" style="aspect-ratio:36/20" role="img" aria-label="Energy packets spreading, scattering and fading in rock with a movable fluid zone and receiver. Press space to fire."></canvas><canvas id="b2" style="height:180px;margin-top:20px" role="img" aria-label="Energy at the receiver against time for this shot and the previous one"></canvas></div></div></div></section>
-<nav class="rail" aria-label="ANAT"><div class="in">${[['quality','What Q means','Arti Q'],['fluid','Fluid','Fluida'],['coda','Coda and Qc','Koda dan Qc'],['checks','Quality checks','Kendali mutu'],['kernel','Kernel','Kernel'],['map','Map','Peta'],['depth','Depth','Kedalaman'],['read','Interpretation','Interpretasi'],['debate','Open debates','Perdebatan']].map(([h,e,i])=>`<a href="#anat-${h}">${T(e,i)}</a>`).join('')}</div></nav>`
+<nav class="rail" aria-label="ANAT"><div class="in">${[['loss','Three losses','Tiga penyebab'],['quality','What Q means','Arti Q'],['fluid','Fluid','Fluida'],['coda','Coda and Qc','Koda dan Qc'],['checks','Quality checks','Kendali mutu'],['kernel','Kernel','Kernel'],['map','Map','Peta'],['depth','Depth','Kedalaman'],['read','Interpretation','Interpretasi'],['debate','Open debates','Perdebatan']].map(([h,e,i])=>`<a href="#anat-${h}">${T(e,i)}</a>`).join('')}</div></nav>`
+
++sec('anat-loss',['Three reasons a wave gets weaker','Tiga penyebab gelombang melemah'],
+P('Only one of them removes energy from the wave. ANAT has to separate it from the other two.','Hanya satu yang menghilangkan energi dari gelombang. ANAT harus memisahkannya dari dua penyebab lainnya.')+
+`<ol class="st one"><li><b>${T('Spreading','Geometrical spreading')}</b>${T('The same energy covers a longer wavefront. Nothing is lost.','Energi yang sama tersebar pada muka gelombang yang makin panjang. Tidak ada energi yang hilang.')}</li><li><b>${T('Scattering','Hamburan (scattering)')}</b>${T('Cracks and contrasts send energy in other directions. It arrives late and builds the coda.','Rekahan dan kontras batuan membelokkan energi ke arah lain. Energi itu tiba terlambat dan membentuk koda.')}</li><li><b>${T('Intrinsic attenuation','Atenuasi intrinsik')}</b>${T('Friction and moving pore fluid turn wave energy into heat. This is the part that responds to fluids, and the part ANAT wants.','Gesekan dan gerak fluida pori mengubah energi gelombang menjadi panas. Bagian ini peka terhadap fluida, dan inilah target ANAT.')}</li></ol>`+
+P('Tap any block to release the same energy in all three.','Ketuk salah satu blok untuk melepaskan energi yang sama di ketiganya.','try'),
+`<div class="trio" id="o-t">${[['o1','Spreading','Spreading'],['o2','Scattering','Scattering'],['o3','Absorption','Penyerapan']].map(([i,e,d])=>`<figure><canvas id="${i}" class="grab" role="img" aria-label="${e}: energy packets leaving a source"></canvas><figcaption>${T(e,d)}</figcaption></figure>`).join('')}</div><div class="seg"><button class="go" id="o-go">${T('Release the energy','Lepaskan energi')}</button></div>`+
+rd([['o-a','energy left, spreading','energi tersisa, spreading'],['o-b','energy left, scattering','energi tersisa, scattering'],['o-c','energy left, absorption','energi tersisa, penyerapan','anat']]),1)
 
 +sec('anat-quality',['Q counts how long a rock rings','Q menunjukkan berapa lama batuan bergetar'],
 P('Push a swing once and let go. If it loses much of its energy on every pass, it stops soon. That is low Q. A tuning fork keeps ringing. That is high Q. The definition compares the energy E in a cycle with the energy ΔE lost in it:','Dorong ayunan sekali, lalu lepaskan. Jika banyak energinya hilang pada setiap ayunan, ayunan segera berhenti. Kondisi ini berarti Q rendah. Garpu tala terus berbunyi, artinya Q tinggi. Secara matematis, Q dan peluruhan amplitudo dinyatakan sebagai berikut')+
@@ -109,8 +116,14 @@ drag('b1',{move(x,y,w,h,first){const S=w/B.W,X=clamp(x/S,.5,B.W-.5),Y=clamp(y/S,
   if(!bWhat){if(first)fire(X,Y)}else if(bWhat==='rx')B.rx=[X,Y];else B.patch=[X,Y,B.patch[2]];drawB()},up(){if(bWhat){const s=B.src;bWhat=null;fire(...s)}}});
 $('b1').tabIndex=0;$('b1').addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();fire(...B.src)}});
 $('b-go').onclick=()=>{fire(...B.src);if(still){while(B.t<90)B.step(.1);drawB()}};$('b-z').onclick=()=>{B.on=!B.on;$('b-z').classList.toggle('on',B.on);$('b-z').setAttribute('aria-pressed',B.on);$('b-go').click();drawB()};
-slide(['b-l','b-q'],()=>drawB());for(const i of['b-l','b-q'])$(i).addEventListener('change',()=>$('b-go').click());
+slide(['b-l','b-q'],()=>drawB());settle(['b-l','b-q'],()=>$('b-go').click());
 
+/* ---------- three losses ---------- */
+const OL=[[1e9,1e9],[2,1e9],[1e9,14]].map(([l,Q])=>new Coda({W:20,H:20,l,Q,n:700,on:false,f:1}));let oX=[10,10];const OT=7;
+const oFire=(x,y)=>{oX=[x,y];OL.forEach(o=>o.fire(x,y));if(still)while(OL[0].t<5)OL.forEach(o=>o.step(.05));drawO()};
+function drawO(){OL.forEach((o,k)=>{const[x,w,h]=fit('o'+(k+1)),S=w/20;x.fillStyle=dark()?'#2a1420':'#fbe3ee';x.fillRect(0,0,w,h);if(k===1)BR.forEach(([a,b,t,l])=>{const u=Math.cos(t)*l*S*.8,v=Math.sin(t)*l*S*.8;x.globalAlpha=.4;line(x,[[a/1.8*S-u,b*S-v],[a/1.8*S+u,b*S+v]],K.ink,1.6)});if(k===2){x.globalAlpha=.3;x.fillStyle=dark()?'#0d3f55':'#1f6f8b';x.fillRect(0,0,w,h)}
+  x.fillStyle=k===2?mix(K.line,K.anat,Math.sqrt(o.k?.[0]??1)):K.anat;if(o.p)for(let i=0;i<o.n;i++){x.globalAlpha=Math.max(.05,o.k[i]);x.fillRect(o.p[i*4]*S-1.2,o.p[i*4+1]*S-1.2,2.5,2.5)}x.globalAlpha=1;dot(x,oX[0]*S,oX[1]*S,5,'#f6d51f',K.ink);set('o-'+'abc'[k],num((o.k?o.k.reduce((a,b)=>a+b,0)/o.n:1)*100)+'%')})}
+for(const i of[1,2,3])drag('o'+i,{move(x,y,w,h,first){if(first)oFire(x/w*20,y/h*20)},key(){oFire(...oX)}});$('o-go').onclick=()=>oFire(...oX);
 /* ---------- Q ---------- */
 let qT=0,qS=false;
 function drawQ(){const Q=val('q-q'),f=val('q-f'),c=val('q-c'),[x,w,h]=fit('q1'),TT=12,X=t=>t/TT*w,e=n=>Math.exp(-Math.PI*n/Q),m=h/2;
@@ -156,7 +169,7 @@ function drawL(){const tw=val('l-w'),lw=val('l-l'),r=lC.F.fit(tw,lw),{Y,fit:fq}=
   dot(z,l+(LW.indexOf(tw)+.5)*cw,H-b-(LL.indexOf(lw)+.5)*ch,9,'#f6d51f','#2a0718');for(const t of[20,40,60])txt(z,t+(t===60?' s':''),l+((t-12)/2+.5)*cw,H-22,K.ink,'center');for(const t of[20,50,80])txt(z,t,l-6,H-b-((t-8)/3+.5)*ch+5,K.ink,'right');txt(z,L('Window start tw. Pale = near the flat value','Awal jendela tw. Pucat = dekat nilai datar'),l+(W-l)/2,H-4,K.ink,'center');vtxt(z,'Lw (s)',12,(H-b)/2,K.ink);
   set('l-wo',tw+' s');set('l-lo',lw+' s');set('l-q',lOk(r.q)?num(r.q):L('not valid','tidak valid'));set('l-i',lOk(r.q)?num(1/r.q,3):'–');const e=Math.abs(r.q/lQ-1)*100;set('l-v',lShow?(lOk(r.q)&&e<=12?L('Solved! True Qc ','Tepat! Qc sebenarnya ')+lQ:lOk(r.q)?num(e)+L('% off, keep looking','% meleset, coba lagi'):L('window in the noise','jendela di dalam noise')):'?')}
 const lSet=(w,l)=>{$('l-w').value=w;$('l-l').value=l;lShow=false;drawL()};slide(['l-w','l-l'],()=>{lShow=false;drawL()});seg('l-a',v=>{lA=+v;lFit();lPl=null;drawL()});
-$('l-ck').onclick=()=>{lShow=true;drawL()};$('l-nw').onclick=()=>{lNew();lSet(16,14)};$('l-pl').onclick=()=>{lPl=lFlat();lSet(LW[lPl[1]],LL[lPl[2]])};
+$('l-ck').onclick=()=>{lShow=true;drawL()};$('l-nw').onclick=()=>{delete tw['l-w'];lNew();lSet(16,14)};$('l-pl').onclick=()=>{lPl=lFlat();lShow=false;glide({'l-w':LW[lPl[1]],'l-l':LL[lPl[2]]},drawL,800)};
 let lG;drag('c1',{move(x,y,w,h,first){const t=x/w*110,a=val('l-w'),b=a+val('l-l');if(first){lG=Math.abs(t-a)<5?'a':Math.abs(t-b)<5?'b':'m';lG={k:lG,o:t-a}}if(lG.k==='a')$('l-w').value=t;else if(lG.k==='b')$('l-l').value=t-a;else $('l-w').value=t-lG.o;lShow=false;drawL()}});
 drag('c2',{move(x,y,w,h){lSet(12+2*Math.floor((x-44)/((w-50)/30)),8+3*Math.floor((h-40-y)/((h-46)/25)))}});
 
@@ -218,10 +231,11 @@ function drawU(){$('u-s').innerHTML=UE.map(([n],i)=>`<button data-v="${i}" aria-
 $('u-s').onclick=e=>{const b=e.target.closest('button');if(b){ue=+b.dataset.v;drawU();$('u-s').children[ue].focus({preventScroll:true})}};
 
 const paint=paintLab('anat-paint','kernel');
-START.anat=()=>{lNew();B.l=mfp();B.f=.6;B.on=false;B.fire(8,11);while(B.t<80)B.step(.1);bPrev={E:B.E.slice(),h:half(B.E)};B.on=true;B.fire(8,11);if(still)while(B.t<80)B.step(.1);
+START.anat=()=>{lNew();oFire(10,10);B.l=mfp();B.f=.6;B.on=false;B.fire(8,11);while(B.t<80)B.step(.1);bPrev={E:B.E.slice(),h:half(B.E)};B.on=true;B.fire(8,11);if(still)while(B.t<80)B.step(.1);
   slices(()=>{KTAB.push(kernelAt(KTAB.length));return KTAB.length<KF.length},()=>{if(cur==='anat')drawY()});
   anim('b1',d=>{if(B.t<90&&!bWhat){for(let i=0;i<3&&B.t<90;i++)B.step(.1);drawB()}});
+  if(!still)anim('o1',()=>{if(OL[0].t<OT){OL.forEach(o=>o.step(.045));drawO()}});
   anim('q1',d=>{if(qT){qT+=d*2.4;if(qT>=12)qT=0;drawQ()}});
   anim('w1',d=>{if(!wAuto)return;const o=wP;wP=.5-.5*Math.cos(clock*1.5);wV=Math.sin(clock*1.5);$('w-s').value=wP*100;drawW()})};
-onDraw('anat',drawB,drawQ,drawW,drawL,drawCk,drawZ,paint,drawY,drawG,drawU);
+onDraw('anat',drawB,drawO,drawQ,drawW,drawL,drawCk,drawZ,paint,drawY,drawG,drawU);
 }
