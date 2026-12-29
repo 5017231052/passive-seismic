@@ -4,7 +4,7 @@
 --ant:light-dark(#1539c4,#8ea6ff);--anat:light-dark(#b90f63,#ff7cb8);--antbg:light-dark(#1539c4,#0d2178);--anatbg:light-dark(#b90f63,#6d0a3c);--pan:light-dark(#f5f3ea,#1c1b15);
 --nav:light-dark(#15140c,#000);--navink:#fff;--mark:#f6d51f;--hot:var(--anat);--key:var(--sun);--keyink:var(--sunink);
 /* one frame for menu, rail, sections and footer */
---w:clamp(1200px,72vw,1360px);--g:clamp(20px,5vw,64px);--pad:max(var(--g),calc((100% - var(--w))/2));--gap:clamp(28px,4.6vw,64px);--sp:clamp(52px,6vw,88px);--top:64px}
+--w:clamp(1120px,68vw,1280px);--g:clamp(20px,5vw,64px);--pad:max(var(--g),calc((100% - var(--w))/2));--gap:clamp(28px,4.6vw,64px);--sp:clamp(52px,6vw,88px);--top:64px}
 :root[data-page=ant]{--bg:light-dark(#fff,#0b0e1c);--ink:light-dark(#0c1330,#e9edff);--soft:light-dark(#4b5270,#a9b1d6);--line:light-dark(#cdd5f3,#2a3157);--pan:light-dark(#eff2fd,#151b38);--nav:light-dark(#0a1c6e,#060a22);--hot:light-dark(#d3330f,#ff9a6b);--key:var(--antbg);--keyink:#fff}
 :root[data-page=anat]{--bg:light-dark(#fff,#170a11);--ink:light-dark(#2a0718,#ffeaf4);--soft:light-dark(#6d4558,#d3a5bb);--line:light-dark(#eecbdc,#4a2436);--pan:light-dark(#fdf1f7,#2a1220);--nav:light-dark(#560530,#1f0312);--hot:light-dark(#1539c4,#9db2ff);--key:var(--anatbg);--keyink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
