@@ -52,17 +52,17 @@
       n: ['High Vs, low attenuation', 'Vs tinggi, atenuasi rendah'],
       s: ['solid, competent rock', 'batuan masif'],
       t: [
-        'Intact or consolidated rock. The core at 4 to 6 km beneath Ebeko was read as a consolidated magmatic body. It may be hot without holding much moving fluid. Check temperature gradients and gravity.',
-        'Batuan utuh atau terkonsolidasi. Inti pada kedalaman 4 sampai 6 km di bawah Ebeko diinterpretasikan sebagai tubuh magmatik terkonsolidasi. Batuannya dapat panas tanpa banyak fluida yang bergerak. Periksa gradien temperatur dan gravitasi.',
+        'Intact or consolidated rock. The core at 4 to 6 km beneath Ebeko was read as a consolidated magmatic body, although the velocity models disagree there: high Vs from earthquakes, low Vs from noise. It may be hot without holding much moving fluid. Check temperature gradients and gravity.',
+        'Batuan utuh atau terkonsolidasi. Inti pada kedalaman 4 sampai 6 km di bawah Ebeko diinterpretasikan sebagai tubuh magmatik terkonsolidasi, meskipun model kecepatannya berbeda: Vs tinggi dari gempa, Vs rendah dari noise. Batuannya dapat panas tanpa banyak fluida yang bergerak. Periksa gradien temperatur dan gravitasi.',
       ],
     },
     {
       a: [0.5, 0],
       n: ['High Vs, high attenuation', 'Vs tinggi, atenuasi tinggi'],
-      s: ['no settled reading', 'belum ada kesepakatan'],
+      s: ['few cases so far', 'baru sedikit kasus'],
       t: [
-        'The studies used here give no settled reading for this pair. Test the measurement first: edge effects, smearing from a neighbour, a wrong Vs model or a coda window that starts too early.',
-        'Studi yang digunakan di sini tidak memberikan interpretasi yang disepakati untuk pasangan ini. Uji dahulu pengukurannya: efek tepi, pengaruh zona tetangga, model Vs yang salah, atau jendela koda yang terlalu awal.',
+        'Only a few cases so far. The summary table of the Ebeko study pairs the strongest attenuation, right below the craters, with high Vs from noise and reads it as fractured rock filled with gas and steam. Test the measurement first: edge effects, smearing from a neighbour, a wrong Vs model or a coda window that starts too early.',
+        'Kasusnya baru sedikit. Tabel ringkasan studi Ebeko memasangkan atenuasi terkuat, tepat di bawah kawah, dengan Vs tinggi dari noise, dan menginterpretasikannya sebagai batuan terekahkan yang berisi gas dan uap. Uji dahulu pengukurannya: efek tepi, pengaruh zona tetangga, model Vs yang salah, atau jendela koda yang terlalu awal.',
       ],
     },
   ];

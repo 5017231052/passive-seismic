@@ -32,15 +32,16 @@ function rayRow(a, b) {
   return g;
 }
 
-// how strongly the point (x, y) counts for the pair a and b: a bell at each station and one in the middle
+// how strongly the point (x, y) counts for the pair a and b: a bell at each station and one in the middle,
+// all of width dl * D (Del Pezzo & Ibanez, 2020, equation 16)
 function kernelWeight(x, y, a, b, dl) {
   const D = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const v = 2 * (dl * D) ** 2;
   const e = (u, w) => Math.exp(-(u * u + w * w) / v);
   return (
     (e(x - (a[0] + b[0]) / 2, y - (a[1] + b[1]) / 2) / 3 +
-      e((x - a[0]) / 2, (y - a[1]) / 2) +
-      e((x - b[0]) / 2, (y - b[1]) / 2)) /
+      e(x - a[0], y - a[1]) +
+      e(x - b[0], y - b[1])) /
     (Math.PI * v)
   );
 }

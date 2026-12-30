@@ -138,8 +138,8 @@
       },
       {
         text: [
-          'So a signal that is twice as clear needs four times the recording. Folding two equal arms gives another factor of up to √2 for free.',
-          'Jadi sinyal yang dua kali lebih jelas memerlukan rekaman empat kali lebih lama. Melipat dua sisi yang setara menambah faktor sampai √2 tanpa biaya.',
+          'So a signal that is twice as clear needs four times the recording. Real noise is a little less generous (Bensen et al., 2007). Folding two equal arms gives another factor of up to √2 for free.',
+          'Jadi sinyal yang dua kali lebih jelas memerlukan rekaman empat kali lebih lama. Pada noise nyata, hasilnya sedikit lebih lambat (Bensen dkk., 2007). Melipat dua sisi yang setara menambah faktor sampai √2 tanpa biaya.',
         ],
         latex: '\\text{SNR}_{4n}=2\\;\\text{SNR}_n',
       },

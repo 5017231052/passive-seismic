@@ -26,7 +26,7 @@
       m: 'ANT',
       r: 'Shapiro et al., 2005',
       n: 62,
-      b: [7, 16],
+      b: [7, 20],
       k: '',
       d: [
         '30 quiet days, 1,891 paths, maps at 7.5 and 15 s.',
@@ -144,12 +144,12 @@
       c: 'ant',
       m: 'ANT',
       r: 'Dwikorianto et al., 2023',
-      n: 18,
-      b: [0.5, 12.5],
+      n: 141,
+      b: [0.1, 4],
       k: 'ig',
       d: [
-        '18 seismometers over 12 km², 125 to 500 m apart, 1 month.',
-        '18 seismometer pada area 12 km², jarak 125 sampai 500 m, 1 bulan.',
+        '15 moving and 3 fixed seismometers covered 141 positions on 12 km², 125 to 500 m apart. 1 month in total, 1 to 4 days at each position.',
+        '15 seismometer berpindah dan 3 tetap mencakup 141 titik pada area 12 km², jarak 125 sampai 500 m. Total 1 bulan, 1 sampai 4 hari di setiap titik.',
       ],
       f: [
         'Low velocity at short periods read as clay cap, and at long periods as a permeable zone. Velocity alone left the two hard to separate.',
@@ -224,12 +224,12 @@
   ];
 
   let studyFilter = 'all';
-  const periodToPercent = v => (Math.log(v / 0.2) / Math.log(100)) * 100;
+  const periodToPercent = v => (Math.log(v / 0.1) / Math.log(200)) * 100;
 
   // the table, filtered by the chosen group
   function drawStudies() {
     $('cs').innerHTML =
-      `<div class="h"><span>${L('Place', 'Lokasi')}</span><span class="t"><span>${L('0.2', '0,2')} s</span><span>${L('period, log scale', 'periode, skala log')}</span><span>20 s</span></span><span>${L('stations', 'stasiun')}</span></div>` +
+      `<div class="h"><span>${L('Place', 'Lokasi')}</span><span class="t"><span>${L('0.1', '0,1')} s</span><span>${L('period, log scale', 'periode, skala log')}</span><span>20 s</span></span><span>${L('stations', 'stasiun')}</span></div>` +
       STUDIES.filter(s => studyFilter === 'all' || s.k.includes(studyFilter))
         .map(
           s =>

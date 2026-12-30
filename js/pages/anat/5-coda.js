@@ -60,8 +60,8 @@
           ['l-v', 'result', 'hasil', 'hot'],
         ]) +
         P(
-          'The synthetic rocks follow α = 2, the value used for La Palma, Lusi and Ebeko. Those studies report that α changes Qc only a little. Soergel et al. (2020) used α = 1 in the Alps and found that α = 1.5 raised every Qc. Try the three values and report the one you choose. The energy here is averaged over 24 recordings. From a single one, Qc can miss by 30% or more, which is why studies rely on hundreds of pairs.',
-          'Batuan sintetis ini mengikuti α = 2, nilai yang digunakan untuk La Palma, Lusi, dan Ebeko. Studi tersebut melaporkan bahwa α hanya sedikit mengubah Qc. Soergel dkk. (2020) menggunakan α = 1 di Alpen dan menemukan bahwa α = 1,5 menaikkan semua nilai Qc. Coba ketiga nilai tersebut dan laporkan pilihan Anda. Energi di sini merupakan rata-rata 24 rekaman. Dari satu rekaman saja, Qc dapat meleset 30% atau lebih, sehingga penelitian mengandalkan ratusan pasangan.',
+          'The synthetic rocks follow α = 2, the value used for La Palma and Ebeko. Both studies report that α changes Qc only a little. Soergel et al. (2020) used α = 1 in the Alps and found that α = 1.5 raised every Qc. Try the three values and report the one you choose. The energy here is averaged over 24 recordings. From a single one, Qc can miss by 30% or more, which is why studies rely on hundreds of pairs.',
+          'Batuan sintetis ini mengikuti α = 2, nilai yang digunakan untuk La Palma dan Ebeko. Kedua studi melaporkan bahwa α hanya sedikit mengubah Qc. Soergel dkk. (2020) menggunakan α = 1 di Alpen dan menemukan bahwa α = 1,5 menaikkan semua nilai Qc. Coba ketiga nilai tersebut dan laporkan pilihan Anda. Energi di sini merupakan rata-rata 24 rekaman. Dari satu rekaman saja, Qc dapat meleset 30% atau lebih, sehingga penelitian mengandalkan ratusan pasangan.',
           'note',
         ),
     ),

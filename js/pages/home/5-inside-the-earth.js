@@ -7,12 +7,12 @@
       'earth-lab',
       ['5. Waves show the inside of the Earth', '5. Gelombang memperlihatkan interior Bumi'],
       P(
-        'The deepest borehole reaches about 12 km. The centre of the Earth is 6,371 km down. Almost everything known about the interior comes from seismic waves, whose speed and strength depend on the rock they pass through.',
+        'The deepest borehole reaches about 12 km. The centre of the Earth is 6,371 km down. Most of what is known about the interior comes from seismic waves, whose speed and strength depend on the rock they pass through.',
         'Lubang bor terdalam hanya mencapai sekitar 12 km, sedangkan pusat Bumi berada pada kedalaman 6.371 km. Sebagian besar pengetahuan tentang interior Bumi diperoleh dari gelombang seismik, karena kecepatan dan kekuatannya bergantung pada batuan yang dilalui.',
       ) +
         P(
-          'Shear (S) waves cannot travel through liquid, which is how the liquid outer core was recognised.',
-          'Gelombang geser (S) tidak dapat merambat dalam cairan. Dari sifat inilah inti luar yang cair dikenali.',
+          'Shear (S) waves cannot travel through liquid, so none of them cross the outer core. Harold Jeffreys showed in 1926 that this core is liquid, by comparing the stiffness of the mantle with the way the whole Earth responds to the tides.',
+          'Gelombang geser (S) tidak dapat merambat dalam cairan, sehingga tidak ada yang menembus inti luar. Harold Jeffreys menunjukkan pada 1926 bahwa inti ini cair, dengan membandingkan kekakuan mantel dan respons seluruh Bumi terhadap pasang surut.',
         ) +
         P(
           'Drag the station around the globe. Where do the two waves stop arriving?',

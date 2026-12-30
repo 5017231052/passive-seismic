@@ -37,18 +37,20 @@ const REFERENCES = [
     '10.1029/2020JB019865',
   ],
   [
-    'am',
+    'abm',
     'Fichtner & Tsai (2019). Theoretical foundations of noise interferometry. In Nakata et al., 2019',
   ],
   [
     'qf',
     'Cupillard et al. (2011). The one-bit noise correlation. Geophys. J. Int. Cited through Cabrera-Pérez et al., 2024',
+    '10.1111/j.1365-246x.2010.04923.x',
   ],
   [
     'q',
     'Biot (1956) and Mavko & Nur (1979). Fluid-related loss mechanisms. Cited through Cabrera-Pérez et al., 2024',
   ],
-  ['q', 'Weaver (2011). Cited through Zhou et al., 2020'],
+  ['q', 'Weaver (2011). Cited through Zhou et al., 2020', '10.1016/j.crte.2011.07.001'],
+  ['b', 'Brush (1980). Discovery of the Earth’s core. Am. J. Phys.', '10.1119/1.12026'],
   ['qm', 'Aki & Chouet (1975). Origin of coda waves. J. Geophys. Res.', '10.1029/jb080i023p03322'],
   [
     'am',
@@ -101,8 +103,16 @@ const REFERENCES = [
     'Zhou et al. (2020). Amplitude and attenuation from noise. Geophys. J. Int.',
     '10.1093/gji/ggaa194',
   ],
-  ['q', 'Calvet & Margerin (2013). Lapse-time dependence of coda Q. Bull. Seismol. Soc. Am.'],
-  ['qm', 'Del Pezzo & Ibáñez (2020). Coda-wave imaging with sensitivity kernels. Geosciences'],
+  [
+    'q',
+    'Calvet & Margerin (2013). Lapse-time dependence of coda Q. Bull. Seismol. Soc. Am.',
+    '10.1785/0120120239',
+  ],
+  [
+    'qm',
+    'Del Pezzo & Ibáñez (2020). Coda-wave imaging with sensitivity kernels. Geosciences',
+    '10.3390/geosciences10080304',
+  ],
   [
     'baqm',
     'Nakata, Gualtieri & Fichtner, eds. (2019). Seismic Ambient Noise. Cambridge University Press',

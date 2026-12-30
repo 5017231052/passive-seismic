@@ -7,8 +7,8 @@
       'ant-stack',
       ['Stack until the signal stands out', 'Stacking sampai sinyal terlihat jelas'],
       P(
-        'One window is mostly random. Adding windows makes the shared signal grow with N and the random part only with √N. The two sides can then be folded into one symmetric trace, and quality is measured as a signal-to-noise ratio:',
-        'Satu jendela didominasi bagian acak. Penjumlahan jendela membuat sinyal tumbuh sebanding N, sedangkan bagian acak hanya sebanding √N. Kedua sisi dapat dilipat menjadi satu rekaman simetris, lalu mutunya diukur dengan SNR. Secara matematis, keduanya dinyatakan sebagai berikut',
+        'One window is mostly random. Adding windows makes the shared signal grow with N and the random part only with √N. Real records improve a little more slowly than that (Bensen et al., 2007). The two sides can then be folded into one symmetric trace, and quality is measured as a signal-to-noise ratio:',
+        'Satu jendela didominasi bagian acak. Penjumlahan jendela membuat sinyal tumbuh sebanding N, sedangkan bagian acak hanya sebanding √N. Rekaman nyata membaik sedikit lebih lambat dari itu (Bensen dkk., 2007). Kedua sisi dapat dilipat menjadi satu rekaman simetris, lalu mutunya diukur dengan SNR. Secara matematis, keduanya dinyatakan sebagai berikut',
       ) +
         equation(
           [
@@ -160,7 +160,7 @@
   const STUDY_DAYS = [
     ['Way Ratai', 7],
     ['California', 30],
-    ['Hululais', 30],
+    ['Hululais', 4, '1–4'],
     ['Lombok', 38],
     ['La Palma', 60, '30–60'],
     ['Agung–Batur', 60],

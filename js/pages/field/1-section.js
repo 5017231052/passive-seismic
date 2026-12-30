@@ -95,8 +95,8 @@
       d: 'M300 480Q296 392 350 372Q400 354 452 376Q500 398 498 480Z',
       f: ['light-dark(#b8391f,#a53820)', 0.9, 0.1],
       b: [
-        'Consolidated magmatic rock. Dense and stiff, so Vs is high and attenuation low. A low-attenuation core at 4 to 6 km beneath Ebeko was read this way, near the limit of what that model resolves.',
-        'Batuan magmatik yang telah terkonsolidasi. Batuannya kaku, sehingga Vs tinggi dan atenuasi rendah. Inti beratenuasi rendah pada kedalaman 4 sampai 6 km di bawah Ebeko diinterpretasikan demikian, dekat batas resolusi modelnya.',
+        'Consolidated magmatic rock. Dense and stiff, so Vs is high and attenuation low. A low-attenuation core at 4 to 6 km beneath Ebeko was read this way, near the limit of what that model resolves. The velocity models of that volcano disagree at this depth.',
+        'Batuan magmatik yang telah terkonsolidasi. Batuannya kaku, sehingga Vs tinggi dan atenuasi rendah. Inti beratenuasi rendah pada kedalaman 4 sampai 6 km di bawah Ebeko diinterpretasikan demikian, dekat batas resolusi modelnya. Model kecepatan gunung api itu saling berbeda pada kedalaman ini.',
       ],
     },
   ];

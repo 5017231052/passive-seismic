@@ -7,8 +7,8 @@
       'anat-kernel',
       ['One pair feels a cloud', 'Satu pasangan mencakup area'],
       P(
-        'The coda has wandered around both stations, so a pair of stations averages over an area. The kernel of Del Pezzo and Ibáñez (2020) describes that area with three soft bells, one around the midpoint and one around each station. Their width is δD, where D is the station distance and δ is usually 0.2.',
-        'Koda telah menyebar di sekitar kedua stasiun, sehingga satu pasangan merata-ratakan suatu area. Kernel Del Pezzo dan Ibáñez (2020) menggambarkan area tersebut dengan tiga lonceng halus, satu di titik tengah dan satu di setiap stasiun. Lebarnya δD, dengan D adalah jarak stasiun dan δ umumnya 0,2.',
+        'The coda has wandered around both stations, so a pair of stations averages over an area. The kernel of Del Pezzo and Ibáñez (2020) describes that area with three soft bells: a strong one at each station and one at the midpoint that is a third as strong. Their width is δD, where D is the station distance and δ is usually 0.2.',
+        'Koda telah menyebar di sekitar kedua stasiun, sehingga satu pasangan merata-ratakan suatu area. Kernel Del Pezzo dan Ibáñez (2020) menggambarkan area tersebut dengan tiga lonceng halus: satu yang kuat di setiap stasiun dan satu di titik tengah dengan kekuatan sepertiganya. Lebarnya δD, dengan D adalah jarak stasiun dan δ umumnya 0,2.',
       ) +
         equation(
           ['Q_c^{-1}(s_i,s_j)=\\frac{\\iint K\\,Q_c^{-1}(x,y)\\,dx\\,dy}{\\iint K\\,dx\\,dy}'],
@@ -85,13 +85,7 @@
       const Y = Math.floor(i / N2) + 0.5;
       const k = lightsOn
         ? 1
-        : Math.min(
-            1,
-            Math.sqrt(
-              kernelWeight(X, Y, a, b, d) /
-                (kernelWeight((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a, b, d) * 1.02),
-            ),
-          );
+        : Math.min(1, Math.sqrt(kernelWeight(X, Y, a, b, d) / kernelWeight(a[0], a[1], a, b, d)));
       const v = HIDDEN_ABSORPTION[Math.floor(Y / CELL_KM) * GRID_CELLS + Math.floor(X / CELL_KM)];
       ctx.globalAlpha = clamp((k - 0.12) * 1.15, 0, 1);
       ctx.fillStyle = mixColors('rgb(255,240,247)', 'rgb(214,0,104)', (v + 0.55) / 1.5);
